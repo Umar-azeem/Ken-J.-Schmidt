@@ -88,7 +88,7 @@ const CreditBuild = () => {
                 Contact Us
               </button>
             </a>
-            <a href="/about">
+            <a href="/kenSchmidt">
               {" "}
               <button className="border border-gray-900 px-6 py-4 rounded-xl w-full flex items-center justify-center gap-2 font-semibold text-black">
                 About Me <ArrowRight size={18} />

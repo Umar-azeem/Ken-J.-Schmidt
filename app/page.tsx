@@ -98,7 +98,7 @@ export default function HomePage() {
               </Card>
             </div>
 
-            <div>
+            <div className="w-full max-w-full">
               <Email />
                <FAQ/>
             </div>

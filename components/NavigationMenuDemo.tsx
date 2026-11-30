@@ -327,13 +327,13 @@ export default function NavigationMenuDemo() {
                 asChild
                 className="bg-white text-[#000C1C] hover:bg-white hover:text-[#000C1C] px-2 py-3 rounded-xl font-semibold transition-transform duration-300 hover:-translate-y-1"
               >
-                <Link
+                {/* <Link
                   href="https://start.huntington.com/signup?referrerId=ken.j.schmidt@huntington.com"
                   target="_blank"
                   rel="noreferrer"
                 >
                   Apply Now
-                </Link>
+                </Link> */}
               </Button>
             </nav>
           </SheetContent>
@@ -435,13 +435,13 @@ export default function NavigationMenuDemo() {
             asChild
             className="bg-white text-[#000C1C] hover:bg-white hover:text-[#000C1C] px-2 py-3 rounded-xl font-semibold transition-transform duration-300 hover:-translate-y-1"
           >
-            <Link
+            {/* <Link
               href="https://start.huntington.com/signup?referrerId=ken.j.schmidt@huntington.com"
               target="_blank"
               rel="noreferrer"
             >
               Apply Now
-            </Link>
+            </Link> */}
           </Button>
         </div>
       </div>
