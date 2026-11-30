@@ -2,11 +2,7 @@
 "use client";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
-import {
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Email from "@/components/email";
 import MortgageLandingPage from "@/components/MortgageLandingPage ";
@@ -35,7 +31,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <main className="flex-1">
         <MortgageLandingPage />
-       
+
         <Community />
         <Education />
         <CreditBuild />
@@ -52,7 +48,6 @@ export default function HomePage() {
                 Reach out to discuss your mortgage needs
               </p>
             </div>
-           
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               {/* Email */}
@@ -76,7 +71,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-lg font-bold text-slate-900 mb-2">Phone</h3>
                 <a
-                  href="tel:+13125551234"
+                  href="tel:+16304798545"
                   className="text-[#000C1C] hover:underline text-lg"
                 >
                   (630) 479-8545{" "}
@@ -100,7 +95,7 @@ export default function HomePage() {
 
             <div className="w-full max-w-full">
               <Email />
-               <FAQ/>
+              <FAQ />
             </div>
           </div>
         </section>
