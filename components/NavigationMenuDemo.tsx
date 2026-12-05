@@ -74,14 +74,6 @@ const loanPrograms = [
       "Refinance and cash-out refinance loans can be beneficial for clients by potentially.",
     icon: RefreshCw,
   },
-
-  {
-    title: "USDA Loans",
-    href: "/loan-programs?program=usda",
-    description:
-      "USDA loans are designed to help low- and moderate-income individuals and families buy homes in rural areas.",
-    icon: FileTextIcon,
-  },
 ];
 
 const navLinks = [

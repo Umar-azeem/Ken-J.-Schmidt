@@ -52,13 +52,13 @@ const loanProducts: LoanProduct[] = [
       "Refinance and cash-out refinance loans can be beneficial for clients by potentially.",
     icon: <RefreshCw className="w-6 h-6" />,
   },
-  {
-    id: "/loan-programs?program=usda",
-    title: "USDA Loans",
-    description:
-      "USDA loans are designed to help low- and moderate-income individuals and families buy homes in rural areas.",
-    icon: <FileTextIcon className="w-6 h-6" />,
-  },
+  // {
+  //   id: "/loan-programs?program=usda",
+  //   title: "USDA Loans",
+  //   description:
+  //     "USDA loans are designed to help low- and moderate-income individuals and families buy homes in rural areas.",
+  //   icon: <FileTextIcon className="w-6 h-6" />,
+  // },
 ];
 
 const LoanProductsCarousel: React.FC = () => {
