@@ -6,17 +6,20 @@ import Image from 'next/image';
 type Key = 'owed' | 'cost' | 'val' | 'mo' | 'rate';
 
 const DEFAULTS: Record<Key, number> = { owed: 230000, cost: 240000, val: 240000, mo: 40, rate: 3.0 };
-const MONEY_TICKS = ['$0', '$200k', '$500k', '$1m'];
+const MAX_LTV = 0.8;
+const TOTAL_TERM_MONTHS = 360;
+const MONEY_MAX = 5_000_000;
+const MONEY_TICKS = ['$0', '$1.25m', '$2.5m', '$3.75m', '$5m'];
 
 const FIELDS: {
   k: Key; label: string; min: number; max: number; step: number;
   prefix?: string; suffix?: string; ticks: string[]; help: string;
 }[] = [
-  { k: 'owed', label: 'Amount you owe on home', min: 0, max: 1_000_000, step: 5000, prefix: '$', ticks: MONEY_TICKS,
+  { k: 'owed', label: 'Amount you owe on home', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Enter the amount you currently owe on your home. In a refinance this becomes your down payment.' },
-  { k: 'cost', label: 'Cost of construction project', min: 0, max: 1_000_000, step: 5000, prefix: '$', ticks: MONEY_TICKS,
+  { k: 'cost', label: 'Cost of construction project', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Please enter the cost of the construction project you are planning.' },
-  { k: 'val', label: 'Value of home when complete', min: 0, max: 1_000_000, step: 5000, prefix: '$', ticks: MONEY_TICKS,
+  { k: 'val', label: 'Value of home when complete', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Enter the estimated appraised value of your home once construction is finished. Lenders base the maximum loan on this number.' },
   { k: 'mo', label: 'Length of project (months)', min: 1, max: 60, step: 1, suffix: 'mo', ticks: ['1', '21', '40', '60'],
     help: 'How many months you expect construction to take. You pay interest only during this time.' },
@@ -24,9 +27,13 @@ const FIELDS: {
     help: 'The annual interest rate you expect on the loan. Check current rates with your lender.' },
 ];
 
+const LAND_HELP =
+  'Enter the purchase price of the land. It is added to the construction cost to get your total project cost.';
+
 const m0 = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 const m2 = (n: number) =>
   '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = (n: number) => `${Number(n.toFixed(1))}%`;
 
 /* ---------- Help popup ---------- */
 function Help({ title, text }: { title: string; text: string }) {
@@ -71,17 +78,17 @@ function Help({ title, text }: { title: string; text: string }) {
 }
 
 /* ---------- Slider + number input ---------- */
-function Field({ f, value, onChange, label }: {
-  f: (typeof FIELDS)[number]; value: number; onChange: (v: number) => void; label?: string;
+function Field({ f, value, onChange, label, help }: {
+  f: (typeof FIELDS)[number]; value: number; onChange: (v: number) => void; label?: string; help?: string;
 }) {
   const title = label ?? f.label;
-  const pct = Math.min(100, Math.max(0, ((value - f.min) / (f.max - f.min)) * 100));
+  const fill = Math.min(100, Math.max(0, ((value - f.min) / (f.max - f.min)) * 100));
   return (
     <div className="mb-6 print:hidden">
       <div className="mb-2.5 flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-sm font-semibold">
           <label htmlFor={`n-${f.k}`}>{title}</label>
-          <Help title={title} text={f.help} />
+          <Help title={title} text={help ?? f.help} />
         </span>
         <span className="flex items-center rounded-lg border border-slate-200 bg-white px-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-[#236193]">
           {f.prefix && <i className="text-sm not-italic text-slate-500">{f.prefix}</i>}
@@ -98,7 +105,7 @@ function Field({ f, value, onChange, label }: {
               if (f.k === 'mo') v = Math.min(60, Math.max(1, v));
               onChange(v);
             }}
-            className="w-[104px] bg-transparent px-1 py-2 text-right font-bold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            className="w-[120px] bg-transparent px-1 py-2 text-right font-bold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
           {f.suffix && <i className="text-sm not-italic text-slate-500">{f.suffix}</i>}
         </span>
@@ -109,9 +116,9 @@ function Field({ f, value, onChange, label }: {
         min={f.min}
         max={f.max}
         step={f.step}
-        value={value}
+        value={Math.min(value, f.max)}
         onChange={(e) => onChange(+e.target.value)}
-        style={{ background: `linear-gradient(to right,#236193 ${pct}%,#dde4ec ${pct}%)` }}
+        style={{ background: `linear-gradient(to right,#236193 ${fill}%,#dde4ec ${fill}%)` }}
         className="h-1.5 w-full cursor-pointer appearance-none rounded-md outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#236193]
           [&::-webkit-slider-thumb]:h-[22px] [&::-webkit-slider-thumb]:w-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full
           [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#000C1C] [&::-webkit-slider-thumb]:shadow-[0_0_0_2px_#236193]
@@ -125,9 +132,49 @@ function Field({ f, value, onChange, label }: {
   );
 }
 
-/* ---------- Report content ---------- */
-type Calc = { loan: number; down: number; initial: number; final: number; pi: number; yearsText: string; ltv: number };
+/* ---------- Calculation ---------- */
+type Calc = {
+  totalCost: number; loan: number; down: number; initial: number; final: number;
+  pi: number; yearsText: string; ltv: number;
+};
 
+export function calculateConstructionLoan(v: Record<Key, number>, buy: boolean): Calc {
+  const { owed, cost, val, mo, rate } = v;
+
+  // Total project cost:
+  //  - Purchase (buying land): land cost + construction cost
+  //  - Refinance: construction cost (existing logic, unchanged)
+  const totalCost = buy ? owed + cost : cost;
+
+  // Maximum loan: 80% of completed value, limited to the total project cost
+  const loan = Math.max(0, Math.min(totalCost, MAX_LTV * val));
+
+  // Down payment / cash required from borrower
+  //  - Purchase: total project cost - loan
+  //  - Refinance: existing logic (amount owed + construction cost - loan), unchanged
+  const down = buy ? Math.max(0, totalCost - loan) : Math.max(0, owed + cost - loan);
+
+  const mr = rate / 100 / 12;
+
+  // Initial interest-only payment on the amount funded at closing
+  // (purchase: land portion financed by the loan; refinance: unchanged)
+  const initialDraw = Math.max(0, loan - cost);
+  const initial = initialDraw * mr;
+
+  // Final interest-only payment once the full loan is drawn
+  const final = loan * mr;
+
+  // Principal & interest over the remaining term of a 30-year total term
+  const termMonths = Math.max(1, TOTAL_TERM_MONTHS - mo);
+  const pi = mr === 0 ? loan / termMonths : (loan * mr) / (1 - Math.pow(1 + mr, -termMonths));
+  const yearsText = `${Math.floor(termMonths / 12)} years and ${termMonths % 12} months`;
+
+  const ltv = val ? (loan / val) * 100 : 0;
+
+  return { totalCost, loan, down, initial, final, pi, yearsText, ltv };
+}
+
+/* ---------- Report content ---------- */
 function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boolean }) {
   const [date, setDate] = useState('');
   useEffect(() => {
@@ -138,9 +185,11 @@ function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boole
     ['Do you own the property?', buy ? 'No, buying land' : 'Yes, this is a refinance'],
     [buy ? 'Cost of land' : 'Amount you owe on home', m2(v.owed)],
     ['Cost of construction project', m2(v.cost)],
+    ...(buy ? ([['Total project cost (land + construction)', m2(r.totalCost)]] as [string, string][]) : []),
     ['Value of home when complete', m2(v.val)],
     ['Down payment', m2(r.down)],
     ['Loan amount', m2(r.loan)],
+    ['Loan-to-value', pct(r.ltv)],
     ['Interest rate', `${v.rate}%`],
     ['Length of project (months)', `${v.mo}`],
     ['Initial interest only payment', m2(r.initial)],
@@ -170,7 +219,7 @@ function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boole
         </tbody>
       </table>
       <p className="mt-3.5 text-xs text-slate-500">
-        Estimate only. Not a loan offer. Assumes a loan of up to 80% of the completed value and a 30-year total term.
+        Estimate only. Not a loan offer. Assumes a loan of up to 80% of the completed value, limited to the total project cost, and a 30-year total term.
       </p>
     </>
   );
@@ -186,43 +235,16 @@ export default function ConstructionLoanCalculator() {
   const set = (k: Key) => (n: number) => setV((p) => ({ ...p, [k]: n }));
   const buy = own === 'buy';
 
-  const r: Calc = useMemo(() => {
-    const { owed, cost, val, mo, rate } = v;
-    
-    // 1. Max Loan is capped at 80% of completed value, OR the cost (whichever is lower)
-    const loan = Math.min(cost, 0.8 * val);
-    
-    // 2. Down Payment (Dinkytown uses total cash needed - loan amount)
-    const down = Math.max(0, owed + cost - loan);
-
-    // 3. Interest Rates
-    const mr = rate / 100 / 12;
-
-    // 4. Initial Interest Only Payment (Dinkytown logic)
-    const initialDraw = Math.max(0, loan - cost);
-    const initial = initialDraw * mr;
-    
-    // 5. Final Interest Only Payment
-    const final = loan * mr;
-    
-    // 6. P&I Payment & Term
-    const totalTermMonths = 360 - mo; 
-    const pi = mr === 0 ? loan / totalTermMonths : (loan * mr) / (1 - Math.pow(1 + mr, -totalTermMonths));
-    
-    // Format the term as "X years and Y months"
-    const yearsCalc = Math.floor(totalTermMonths / 12);
-    const monthsCalc = Math.floor(totalTermMonths % 12);
-    const yearsText = `${yearsCalc} years and ${monthsCalc} months`;
-    
-    // 7. LTV
-    const ltv = val ? (loan / val) * 100 : 0;
-
-    return { loan, down, initial, final, pi, yearsText, ltv };
-  }, [v, buy]);
+  const r = useMemo(() => calculateConstructionLoan(v, buy), [v, buy]);
 
   const calcRows: [string, string, string][] = [
-    ['Down payment', m0(r.down), 'The amount you put in yourself.'],
-    ['Loan amount', m0(r.loan), 'The most you can borrow: up to 80% of the completed value.'],
+    ...(buy
+      ? ([['Total project cost', m0(r.totalCost), 'Cost of land plus cost of construction.']] as [string, string, string][])
+      : []),
+    ['Down payment', m0(r.down),
+      buy ? 'Total project cost minus the loan amount. This is the amount you put in yourself.' : 'The amount you put in yourself.'],
+    ['Loan amount', m0(r.loan), 'The most you can borrow: up to 80% of the completed value, limited to the total project cost.'],
+    ['Loan-to-value', pct(r.ltv), 'The loan amount as a percentage of the value of the home when complete.'],
     ['Term', r.yearsText, 'The years left to repay after construction ends, out of a 30-year total term.'],
     ['Initial interest only payment', m2(r.initial), 'Your monthly payment on the first amount drawn.'],
     ['Final interest only payment', m2(r.final), 'Your monthly payment once the full loan has been drawn.'],
@@ -240,19 +262,21 @@ export default function ConstructionLoanCalculator() {
     setShowReport(true);
     setTimeout(() => reportRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
   };
-  
+
   const printReport = () => window.print();
 
   const handleEmailReport = () => {
-    const subject = encodeURIComponent("Construction Loan Estimate Report");
+    const subject = encodeURIComponent('Construction Loan Estimate Report');
     const body = encodeURIComponent(
       `Here is the Construction Loan Estimate summary:\n\n` +
       `- Property Status: ${buy ? 'Buying Land' : 'Refinance'}\n` +
-      `- Amount Owed / Cost of Land: ${m2(v.owed)}\n` +
+      `- ${buy ? 'Cost of Land' : 'Amount Owed'}: ${m2(v.owed)}\n` +
       `- Cost of Construction: ${m2(v.cost)}\n` +
+      (buy ? `- Total Project Cost: ${m2(r.totalCost)}\n` : '') +
       `- Value When Complete: ${m2(v.val)}\n` +
       `- Down Payment: ${m2(r.down)}\n` +
       `- Max Loan Amount: ${m2(r.loan)}\n` +
+      `- Loan-to-Value: ${pct(r.ltv)}\n` +
       `- Interest Rate: ${v.rate}%\n` +
       `- Project Length: ${v.mo} months\n` +
       `- Initial Payment: ${m2(r.initial)}\n` +
@@ -260,20 +284,26 @@ export default function ConstructionLoanCalculator() {
       `- P&I Payment: ${m2(r.pi)} for ${r.yearsText}\n\n` +
       `Estimate only. Not a loan offer.`
     );
-    
     window.location.href = `mailto:ken.j.schmidt@huntington.com?subject=${subject}&body=${body}`;
   };
+
+  const heroNote = !v.val
+    ? 'Enter your project details to see an estimate.'
+    : r.loan > 0
+      ? `The loan is ${pct(r.ltv)} of the completed value.`
+      : buy
+        ? 'Enter your land and construction costs to see your loan.'
+        : 'Enter a construction cost to see your loan.';
 
   const card = 'rounded-2xl border border-slate-400 bg-white p-6 shadow-[0_4px_18px_rgba(0,12,28,0.06)]';
 
   return (
     <div className="min-h-screen bg-white text-[#0b1626]">
-      
       {/* ===== Screen UI (Hidden on Print) ===== */}
       <div className="print:hidden">
         <header className="bg-[#000C1C] px-5 pb-24 pt-11 text-white">
           <div className="mx-auto max-w-[1080px]">
-            <h1 className="mb-2 text-[clamp(26px,4vw,38px)] font-bold tracking-tight">Construction loan calculator</h1>
+            <h2 className="mb-2 text-[clamp(26px,4vw,38px)] font-bold tracking-tight">Construction loan calculator</h2>
             <p className="max-w-[560px] text-[#a9bdd1]">
               Estimate the most you can borrow to build, and what you’ll pay during construction and after.
             </p>
@@ -282,7 +312,7 @@ export default function ConstructionLoanCalculator() {
 
         <main className="mx-auto -mt-16 mb-12 grid max-w-[1080px] items-start gap-5 px-5 lg:grid-cols-[1.15fr_.85fr]">
           {/* Inputs */}
-          <section className={card} aria-label="Inputs ">
+          <section className={card} aria-label="Inputs">
             <h2 className="mb-4 text-[17px] font-bold">Project information</h2>
 
             <div className="mb-6">
@@ -302,8 +332,14 @@ export default function ConstructionLoanCalculator() {
             </div>
 
             {FIELDS.slice(0, 4).map((f) => (
-              <Field key={f.k} f={f} value={v[f.k]} onChange={set(f.k)}
-                label={f.k === 'owed' && buy ? 'Cost of land' : undefined} />
+              <Field
+                key={f.k}
+                f={f}
+                value={v[f.k]}
+                onChange={set(f.k)}
+                label={f.k === 'owed' && buy ? 'Cost of land' : undefined}
+                help={f.k === 'owed' && buy ? LAND_HELP : undefined}
+              />
             ))}
 
             <h2 className="mb-4 mt-7 border-t border-slate-200 pt-5 text-[17px] font-bold">Loan information</h2>
@@ -327,7 +363,8 @@ export default function ConstructionLoanCalculator() {
               </button>
             </div>
             <p className="mt-3.5 text-xs text-slate-500">
-              Estimate only. The loan is capped at 80% of the completed value or the project cost, whichever is lower.
+              Estimate only. The loan is capped at 80% of the completed value or the total project cost, whichever is lower.
+              When buying land, the total project cost is the cost of land plus the cost of construction.
               Total term is 30 years, with funds drawn evenly over the project.
             </p>
           </section>
@@ -337,11 +374,10 @@ export default function ConstructionLoanCalculator() {
             <section aria-live="polite" className="rounded-2xl border border-white bg-[#000C1C] p-6 text-white shadow-[0_10px_30px_rgba(0,12,28,0.2)]">
               <small className="text-sm text-[#a9bdd1]">Maximum loan for your project</small>
               <div className="my-0.5 text-[clamp(34px,5vw,46px)] font-extrabold tracking-tight tabular-nums">{m0(r.loan)}</div>
-              <div className="text-sm text-[#a9bdd1]">
-                {v.val
-                  ? r.loan > 0 ? `The loan is ${r.ltv.toFixed(0)}% of the completed value.` : 'Enter a construction cost to see your loan.'
-                  : 'Enter your project details to see an estimate.'}
-              </div>
+              <div className="text-sm text-[#a9bdd1]">{heroNote}</div>
+              {r.loan > 0 && (
+                <div className="mt-1 text-sm text-[#a9bdd1]">Down payment: <b className="text-white">{m0(r.down)}</b></div>
+              )}
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#12304d]">
                 <i className="block h-full bg-[#3b88c7] transition-all duration-300" style={{ width: `${Math.min(100, r.ltv)}%` }} />
               </div>
@@ -388,20 +424,11 @@ export default function ConstructionLoanCalculator() {
         </main>
       </div>
 
-      {/* ===== 3. PRINT-ONLY PDF TEMPLATE ===== */}
-      {/* Hidden on screen, beautifully formatted for PDF */}
+      {/* ===== PRINT-ONLY PDF TEMPLATE ===== */}
       <div id="print-container" className="hidden print:block print:text-black">
-        
-        {/* PDF Header: Logo & Title */}
         <div className="flex items-center justify-between border-b-4 border-[#236193] pb-4 mb-8">
           <div className="flex items-center gap-4">
-            <Image 
-              src="/img/logo.png" 
-              alt="Logo" 
-              width={120} 
-              height={80} 
-              className="object-contain"
-            />
+            <Image src="/img/logo.png" alt="Logo" width={120} height={80} className="object-contain" />
             <div>
               <h1 className="text-2xl font-bold text-[#000C1C] m-0 p-0">Construction Loan Analysis</h1>
               <p className="text-sm text-gray-500 m-0 p-0 mt-1">Prepared for: Potential Borrower</p>
@@ -409,30 +436,26 @@ export default function ConstructionLoanCalculator() {
           </div>
           <div className="text-right">
             <p className="text-sm font-bold text-[#000C1C] m-0 p-0">Ken J. Schmidt</p>
-            <p className="text-xs text-gray-600 m-0 p-0 mt-0.5">Mortgage Loan Officer</p>
+            <p className="text-xs text-gray-600 m-0 p-0 mt-0.5">Mortgage Banker</p>
             <p className="text-xs text-gray-600 m-0 p-0 mt-0.5">NMLS #697466</p>
           </div>
         </div>
 
-        {/* Main Report Content */}
         <div className="mb-8">
           <ReportBody r={r} v={v} buy={buy} />
         </div>
 
-        {/* PDF Footer Disclaimer */}
         <div className="mt-12 border-t border-gray-300 pt-4 text-[10px] text-gray-500 text-center">
           <p className="mb-1">
-            This is an estimate only and does not constitute a loan offer or commitment to lend. 
+            This is an estimate only and does not constitute a loan offer or commitment to lend.
             Rates, terms, and fees are subject to change. Program restrictions apply.
           </p>
           <p>
-            Generated on {new Date().toLocaleDateString('en-US')}. 
+            Generated on {new Date().toLocaleDateString('en-US')}.
             For questions, contact Ken J. Schmidt at 630-479-8545.
           </p>
         </div>
-
       </div>
-      
     </div>
   );
 }

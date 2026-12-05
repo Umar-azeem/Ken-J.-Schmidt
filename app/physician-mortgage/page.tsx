@@ -61,6 +61,7 @@ const eligibility = [
   { label: "Doctors of Osteopathic Medicine (DO)" },
   { label: "Doctors of Dental Surgery (DDS)" },
   { label: "Doctors of Dental Medicine (DMD)" },
+  { label: "Doctors of Veterinary Medicine (DVM)" },
   { label: "Medical residents and fellows" },
 ];
 
@@ -174,7 +175,7 @@ export default function PhysicianMortgagePage() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-900 leading-tight ">
-                  MD · DO · DDS · DMD
+                  MD · DO · DDS · DMD · DVM
                 </p>
                 <p className="text-xs text-slate-500">Residents &amp; Fellows Welcome</p>
               </div>
@@ -349,7 +350,7 @@ export default function PhysicianMortgagePage() {
             </Link>
           </div>
           <p className="text-sm text-slate-400 pt-4">
-            Ken Schmidt &nbsp;|&nbsp; Mortgage Loan Officer &nbsp;|&nbsp; NMLS #697466
+            Ken Schmidt &nbsp;|&nbsp; Mortgage Banker &nbsp;|&nbsp; NMLS #697466
           </p>
         </div>
       </section>      

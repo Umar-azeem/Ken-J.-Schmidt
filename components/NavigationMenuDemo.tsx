@@ -134,7 +134,7 @@ function LoanProgramsDropdown() {
             focus:bg-transparent focus-visible:ring-0
             data-[state=open]:bg-white/10"
         >
-          Loan Programs 
+         Other Loan Programs 
           <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
         </button>
       </DropdownMenuTrigger>
@@ -366,23 +366,7 @@ export default function NavigationMenuDemo() {
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
-
-              <NavigationMenuItem className="bg-transparent">
-                <LoanProgramsDropdown />
-              </NavigationMenuItem>
-              <NavigationMenuItem className="text-white bg-transparent text-md font-semibold rounded-xl transition-transform duration-300 hover:bg-white/10 hover:-translate-y-1 px-2 py-1.5">
-                <NavigationMenuLink asChild>
-                  <Link
-                    href="/Loan-Process"
-                    className="focus:bg-transparent hover:bg-transparent"
-                  >
-                    Loan Process
-                 
-                  </Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-
-              {/* Construction */}
+  {/* Construction */}
               <NavigationMenuItem className="text-white bg-transparent text-md font-semibold rounded-xl transition-transform duration-300 hover:bg-white/10 hover:-translate-y-1 px-2 py-2">
                 <NavigationMenuLink asChild>
                   <Link
@@ -405,7 +389,23 @@ export default function NavigationMenuDemo() {
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
-              
+               <NavigationMenuItem className="text-white bg-transparent text-md font-semibold rounded-xl transition-transform duration-300 hover:bg-white/10 hover:-translate-y-1 px-2 py-1.5">
+                <NavigationMenuLink asChild>
+                  <Link
+                    href="/Loan-Process"
+                    className="focus:bg-transparent hover:bg-transparent"
+                  >
+                    Loan Process
+                 
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem className="bg-transparent">
+                <LoanProgramsDropdown />
+              </NavigationMenuItem>
+             
+            
 
               {/* Contact Us */}
               <NavigationMenuItem className="text-white bg-transparent text-md font-semibold rounded-xl transition-transform duration-300 hover:bg-white/10 hover:-translate-y-1 px-2 py-2">

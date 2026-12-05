@@ -22,6 +22,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function LoanProcessPage() {
+  const APPLY_URL = "https://www.huntington.com/mortgage/schmidt-ken";
   return (
     <div className="font-sans bg-white text-gray-800 overflow-x-hidden">
       {/* Hero Section */}
@@ -44,7 +45,7 @@ export default function LoanProcessPage() {
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                 <Link
-                  href="https://wa.me/16304798545"
+                  href={APPLY_URL}
                   className="inline-flex items-center justify-center gap-2 bg-white text-[#1470AF] px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold hover:bg-gray-100 transition-transform hover:-translate-y-1 shadow-lg text-sm sm:text-base"
                 >
                   Apply Now
@@ -79,7 +80,7 @@ export default function LoanProcessPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-center">
             <div className="p-4 sm:p-6 bg-white rounded-2xl shadow-sm">
               <div className="text-[#1470AF] text-2xl sm:text-3xl font-bold">
-                10+
+                20+
               </div>
               <div className="text-xs sm:text-sm text-gray-500">
                 Years Experience
@@ -416,7 +417,7 @@ export default function LoanProcessPage() {
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 mt-4 sm:mt-4">
               <Link
-                href="https://wa.me/16304798545"
+                href={APPLY_URL}
                 className="inline-flex items-center justify-center gap-2 bg-[#1470AF] text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold hover:bg-[#1470AF] transition-transform hover:-translate-y-1 shadow-lg text-sm sm:text-base"
               >
                 Apply Online
@@ -451,7 +452,7 @@ export default function LoanProcessPage() {
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               <Link
-                href="https://wa.me/16304798545"
+                href={APPLY_URL}
                 className="inline-flex items-center justify-center gap-2 bg-white text-[#1470AF] px-6 py-3 sm:px-8 sm:py-4 rounded-xl font-bold hover:bg-gray-100 transition-transform hover:-translate-y-1 shadow-xl text-sm sm:text-base"
               >
                 Apply Now
