@@ -22,6 +22,15 @@ import {
 } from "lucide-react";
 import FAQSection from "@/components/FAQSection";
 
+/* ============================================================
+   APPLY NOW DESTINATION
+   ------------------------------------------------------------
+   ⚠️ REPLACE the value below with the EXACT url used on
+      app/loan-process/page.tsx (the mortgage application site).
+   Until then it falls back to /contact so nothing is broken.
+   ============================================================ */
+const APPLY_URL = "/contact"; // <-- swap with the exact Loan Process application URL
+const IS_EXTERNAL_APPLY = /^https?:\/\//i.test(APPLY_URL);
 
 const benefits = [
   {
@@ -93,6 +102,35 @@ const steps = [
   },
 ];
 
+/* ---------- CTA button components (consistent w/ Construction page) ---------- */
+function LetsTalkButton({ label = "Let's Talk" }: { label?: string }) {
+  return (
+    <Link
+      href="/contact"
+      className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#236193] px-7 py-3 font-semibold text-white hover:bg-[#1a4a70] transition"
+    >
+      {label}
+      <ArrowRight className="h-4 w-4" />
+    </Link>
+  );
+}
+
+function ApplyNowButton({ label = "Apply Now" }: { label?: string }) {
+  const className =
+    "inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3 font-semibold text-white hover:bg-white/10 transition";
+
+  return IS_EXTERNAL_APPLY ? (
+    <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className={className}>
+      {label}
+      <ArrowUpRight className="h-4 w-4" />
+    </a>
+  ) : (
+    <Link href={APPLY_URL} className={className}>
+      {label}
+      <ArrowUpRight className="h-4 w-4" />
+    </Link>
+  );
+}
 
 export default function PhysicianMortgagePage() {
   return (
@@ -110,7 +148,7 @@ export default function PhysicianMortgagePage() {
             <div className="inline-flex items-center gap-2 bg-[#236193]/10 px-4 py-2 rounded-full">
               <Stethoscope className="w-4 h-4 text-[#236193]" />
               <span className="text-[#236193] font-semibold text-sm">
-                Physician Mortgage Loans
+                Physician Mortgage Financing
               </span>
             </div>
 
@@ -120,27 +158,15 @@ export default function PhysicianMortgagePage() {
             </h1>
 
             <p className="text-lg text-slate-300 leading-relaxed max-w-xl">
-              Your medical career follows a unique financial path. Years of
-              education, student loan obligations, residency, fellowship
-              training, and career transitions can make traditional mortgage
-              qualification more challenging.
+              Ken Schmidt, Mortgage Banker, specializes in physician mortgage
+              financing for MDs, DOs, dentists, veterinarians, residents, and
+              fellows — navigating student loans, employment contracts, and
+              career transitions with specialized programs.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#236193] px-7 py-3 font-semibold text-white hover:bg-[#1a4a70] transition"
-              >
-                Talk to Ken Schmidt
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3 font-semibold text-white hover:bg-white/10 transition"
-              >
-                Start Application
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              <LetsTalkButton />
+              <ApplyNowButton />
             </div>
 
             {/* Trust strip */}
@@ -152,7 +178,8 @@ export default function PhysicianMortgagePage() {
                 <CheckCircle2 className="h-4 w-4 text-[#236193]" /> NMLS #697466
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#236193]" /> Serving Illinois &amp; eligible states
+                <CheckCircle2 className="h-4 w-4 text-[#236193]" />
+                Based in Naperville, proudly serving clients locally and beyond.
               </span>
             </div>
           </div>
@@ -210,6 +237,7 @@ export default function PhysicianMortgagePage() {
           </p>
         </div>
       </section>
+
       {/* ================= WHO MAY QUALIFY ================= */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -321,7 +349,21 @@ export default function PhysicianMortgagePage() {
           </div>
         </div>
       </section>
-      <FAQSection/>
+
+      <FAQSection />
+
+      {/* ================= COVERAGE ================= */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <p className="text-lg font-semibold text-[#236193]">
+            Based in Naperville, proudly serving clients locally and beyond.
+          </p>
+          <p className="text-slate-700">
+            <span className="font-semibold text-slate-900">Coverage Area:</span>{" "}
+            Illinois, Wisconsin, and many other eligible states.
+          </p>
+        </div>
+      </section>
 
       {/* ================= CTA ================= */}
       <section className="py-20 bg-gradient-to-r from-[#000D1E] to-[#000A19]">
@@ -334,26 +376,14 @@ export default function PhysicianMortgagePage() {
             to the approved mortgage application.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#236193] px-8 py-3 font-semibold text-white hover:bg-[#1a4a70] transition"
-            >
-              Contact Ken Schmidt
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-8 py-3 font-semibold text-white hover:bg-white/10 transition"
-            >
-              Start Application
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            <LetsTalkButton label="Let's Talk" />
+            <ApplyNowButton />
           </div>
           <p className="text-sm text-slate-400 pt-4">
             Ken Schmidt &nbsp;|&nbsp; Mortgage Banker &nbsp;|&nbsp; NMLS #697466
           </p>
         </div>
-      </section>      
+      </section>
     </div>
   );
 }

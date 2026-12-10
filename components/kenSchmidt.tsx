@@ -30,7 +30,7 @@ export default function KenSchmidt() {
               <div className="inline-flex items-center gap-2 bg-[#236193]/20 px-4 py-2 rounded-full">
                 <Award className="w-4 h-4 text-[#5bb8f5]" />
                 <span className="text-[#5bb8f5] font-semibold text-xs md:text-sm tracking-wide uppercase">
-                  Senior Mortgage Loan Officer
+                  Mortgage Banker
                 </span>
               </div>
 
@@ -38,10 +38,19 @@ export default function KenSchmidt() {
                 Ken J. Schmidt
               </h1>
 
+              <p className="text-lg sm:text-xl text-[#5bb8f5] font-semibold">
+                Specializing in One-Time Close Construction Loans &amp; Physician Mortgage Financing
+              </p>
+
               <div className="space-y-4 text-sm sm:text-base">
                 <div className="flex items-start sm:items-center gap-3 text-slate-300">
                   <MapPin className="w-5 h-5 text-[#5bb8f5] shrink-0 mt-0.5 sm:mt-0" />
-                  <span>Coverage Area: Illinois &amp; additional eligible states</span>
+                  <span>Based in Naperville, proudly serving clients locally and beyond.</span>
+                </div>
+
+                <div className="flex items-start sm:items-center gap-3 text-slate-300">
+                  <span className="font-semibold text-white shrink-0">Coverage Area:</span>
+                  <span>Illinois, Wisconsin, and many other eligible states.</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-slate-300">
@@ -173,7 +182,7 @@ export default function KenSchmidt() {
             <div className="lg:col-span-2 space-y-6">
               <div>
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                  About Ken Schmidt
+                  About Ken J. Schmidt
                 </h2>
                 <div className="h-1 w-20 bg-[#236193] rounded-full"></div>
                 <p className="mt-4 text-xl font-semibold text-[#236193]">
@@ -190,8 +199,10 @@ export default function KenSchmidt() {
               </p>
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-                Based in <span className="font-semibold">Naperville, Illinois</span>, Ken specializes in{" "}
-                <span className="font-semibold">one-time-close construction-to-permanent financing, physician mortgage loans, jumbo mortgages, and traditional home financing solutions</span>.
+                Based in <span className="font-semibold">Naperville, Illinois</span>, Ken is a{" "}
+                <span className="font-semibold">Mortgage Banker</span> who specializes in{" "}
+                <span className="font-semibold">one-time close construction loans and physician mortgage financing</span>,
+                along with jumbo mortgages and traditional home financing solutions.
               </p>
 
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
@@ -227,13 +238,16 @@ export default function KenSchmidt() {
                   Whether you're building a custom home, purchasing your first home as a medical professional, relocating for a new position, or exploring jumbo financing, Ken's goal is to help you understand your options and make informed mortgage decisions.
                 </p>
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-4">
-                  <span className="font-semibold">Serving borrowers throughout Illinois and additional eligible states.</span>
+                  <span className="font-semibold">Based in Naperville, proudly serving clients locally and beyond.</span>
+                </p>
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-4">
+                  <span className="font-semibold">Coverage Area: Illinois, Wisconsin, and many other eligible states.</span>
                 </p>
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
                   Contact Ken Schmidt to discuss your home financing goals and explore available mortgage options.
                 </p>
                 <p className="text-lg font-bold text-[#236193] mt-4">
-                  Ken Schmidt | NMLS #697466
+                  Ken J. Schmidt, Mortgage Banker | NMLS #697466
                 </p>
               </div>
 
@@ -245,11 +259,11 @@ export default function KenSchmidt() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm border border-slate-100">
                     <Building2 className="w-5 h-5 text-[#236193] shrink-0" />
-                    <span className="text-slate-700 text-sm font-medium">Construction Loans (One-time close)</span>
+                    <span className="text-slate-700 text-sm font-medium">One-Time Close Construction Loans</span>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm border border-slate-100">
                     <Users className="w-5 h-5 text-[#236193] shrink-0" />
-                    <span className="text-slate-700 text-sm font-medium">Physician Mortgage Loans</span>
+                    <span className="text-slate-700 text-sm font-medium">Physician Mortgage Financing</span>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-white rounded-lg shadow-sm border border-slate-100">
                     <Home className="w-5 h-5 text-[#236193] shrink-0" />
@@ -272,11 +286,6 @@ export default function KenSchmidt() {
                     <p className="text-slate-300 mt-2 text-sm uppercase tracking-wide">Years of Experience</p>
                   </div>
                   <div className="w-12 h-px bg-white/20 mx-auto"></div>
-                  {/* <div>
-                    <div className="text-4xl font-bold text-[#5bb8f5]">$1B+</div>
-                    <p className="text-slate-300 mt-2 text-sm uppercase tracking-wide">Funded Mortgage Loans</p>
-                  </div> */}
-                  {/* <div className="w-12 h-px bg-white/20 mx-auto"></div> */}
                   <div>
                     <div className="text-2xl font-bold text-[#5bb8f5]">#697466</div>
                     <p className="text-slate-300 mt-2 text-sm uppercase tracking-wide">NMLS ID</p>

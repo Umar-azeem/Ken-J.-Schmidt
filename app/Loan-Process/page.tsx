@@ -22,7 +22,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function LoanProcessPage() {
-  const APPLY_URL = "https://www.huntington.com/mortgage/schmidt-ken";
+  // const APPLY_URL = "https://www.huntington.com/mortgage/schmidt-ken";
+  const APPLY_URL = "/contact"
   return (
     <div className="font-sans bg-white text-gray-800 overflow-x-hidden">
       {/* Hero Section */}

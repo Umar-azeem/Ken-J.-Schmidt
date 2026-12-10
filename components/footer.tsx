@@ -101,11 +101,14 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <h4 className="font-bold text-lg mb-4">Ken J. Schmidt</h4>
-            <p className="text-blue-100 text-sm mb-2">loan officer</p>
+            <p className="text-blue-100 text-sm mb-2">Mortgage Banker</p>
             <div className="flex items-start gap-2 text-blue-100 text-sm">
               <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5" />
-              <span>Coverage Area: Illinois</span>
+              <span>Coverage Area: Illinois, Wisconsin, and many other eligible states.</span>
             </div>
+            <p className="mt-2 text-blue-100 text-sm">
+              Based in Naperville, proudly serving clients locally and beyond.
+            </p>
             <div className="mt-3 space-y-1 text-blue-100 text-sm">
               <div className="flex flex-col gap-2">
                 <div className="flex  gap-2">

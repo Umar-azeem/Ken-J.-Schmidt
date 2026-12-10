@@ -5,7 +5,21 @@ import Image from 'next/image';
 
 type Key = 'owed' | 'cost' | 'val' | 'mo' | 'rate';
 
-const DEFAULTS: Record<Key, number> = { owed: 230000, cost: 240000, val: 240000, mo: 40, rate: 3.0 };
+// Separate defaults per mode so the two tabs never share/mix values.
+const DEFAULTS_REFI: Record<Key, number> = {
+  owed: 300000,   // Amount owed
+  cost: 1500000,  // Cost of construction
+  val: 1800000,   // Value when complete
+  mo: 348,        // 29 years (field stores months)
+  rate: 6.5,
+};
+const DEFAULTS_BUY: Record<Key, number> = {
+  owed: 400000,   // Amount for land
+  cost: 1500000,  // Cost of construction
+  val: 1900000,   // Value when complete
+  mo: 18,         // 18 months
+  rate: 6.5,
+};
 const MAX_LTV = 0.8;
 const TOTAL_TERM_MONTHS = 360;
 const MONEY_MAX = 5_000_000;
@@ -21,7 +35,8 @@ const FIELDS: {
     help: 'Please enter the cost of the construction project you are planning.' },
   { k: 'val', label: 'Value of home when complete', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Enter the estimated appraised value of your home once construction is finished. Lenders base the maximum loan on this number.' },
-  { k: 'mo', label: 'Length of project (months)', min: 1, max: 60, step: 1, suffix: 'mo', ticks: ['1', '21', '40', '60'],
+  // mo max widened from 60 -> 360 so the 348-month (29-year) refinance default is valid & visible.
+  { k: 'mo', label: 'Length of project (months)', min: 1, max: 360, step: 1, suffix: 'mo', ticks: ['1', '120', '240', '360'],
     help: 'How many months you expect construction to take. You pay interest only during this time.' },
   { k: 'rate', label: 'Interest rate', min: 0, max: 10, step: 0.125, suffix: '%', ticks: ['0%', '3%', '6%', '10%'],
     help: 'The annual interest rate you expect on the loan. Check current rates with your lender.' },
@@ -102,7 +117,7 @@ function Field({ f, value, onChange, label, help }: {
             onChange={(e) => {
               let v = parseFloat(e.target.value);
               if (isNaN(v) || v < 0) v = 0;
-              if (f.k === 'mo') v = Math.min(60, Math.max(1, v));
+              if (f.k === 'mo') v = Math.min(f.max, Math.max(f.min, v));
               onChange(v);
             }}
             className="w-[120px] bg-transparent px-1 py-2 text-right font-bold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -141,30 +156,19 @@ type Calc = {
 export function calculateConstructionLoan(v: Record<Key, number>, buy: boolean): Calc {
   const { owed, cost, val, mo, rate } = v;
 
-  // Total project cost:
-  //  - Purchase (buying land): land cost + construction cost
-  //  - Refinance: construction cost (existing logic, unchanged)
   const totalCost = buy ? owed + cost : cost;
 
-  // Maximum loan: 80% of completed value, limited to the total project cost
   const loan = Math.max(0, Math.min(totalCost, MAX_LTV * val));
 
-  // Down payment / cash required from borrower
-  //  - Purchase: total project cost - loan
-  //  - Refinance: existing logic (amount owed + construction cost - loan), unchanged
   const down = buy ? Math.max(0, totalCost - loan) : Math.max(0, owed + cost - loan);
 
   const mr = rate / 100 / 12;
 
-  // Initial interest-only payment on the amount funded at closing
-  // (purchase: land portion financed by the loan; refinance: unchanged)
   const initialDraw = Math.max(0, loan - cost);
   const initial = initialDraw * mr;
 
-  // Final interest-only payment once the full loan is drawn
   const final = loan * mr;
 
-  // Principal & interest over the remaining term of a 30-year total term
   const termMonths = Math.max(1, TOTAL_TERM_MONTHS - mo);
   const pi = mr === 0 ? loan / termMonths : (loan * mr) / (1 - Math.pow(1 + mr, -termMonths));
   const yearsText = `${Math.floor(termMonths / 12)} years and ${termMonths % 12} months`;
@@ -228,12 +232,23 @@ function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boole
 /* ---------- Page ---------- */
 export default function ConstructionLoanCalculator() {
   const [own, setOwn] = useState<'refi' | 'buy'>('refi');
-  const [v, setV] = useState<Record<Key, number>>(DEFAULTS);
+  // Per-tab state — edits in one tab never leak into the other.
+  const [refiV, setRefiV] = useState<Record<Key, number>>(DEFAULTS_REFI);
+  const [buyV, setBuyV] = useState<Record<Key, number>>(DEFAULTS_BUY);
   const [showReport, setShowReport] = useState(false);
   const reportRef = useRef<HTMLElement>(null);
 
-  const set = (k: Key) => (n: number) => setV((p) => ({ ...p, [k]: n }));
   const buy = own === 'buy';
+  const v = buy ? buyV : refiV;
+  const setActiveV = buy ? setBuyV : setRefiV;
+
+  const set = (k: Key) => (n: number) => setActiveV((p) => ({ ...p, [k]: n }));
+
+  // Reset restores defaults for the *currently selected* tab only.
+  const resetDefaults = () => {
+    if (buy) setBuyV(DEFAULTS_BUY);
+    else setRefiV(DEFAULTS_REFI);
+  };
 
   const r = useMemo(() => calculateConstructionLoan(v, buy), [v, buy]);
 
@@ -299,7 +314,6 @@ export default function ConstructionLoanCalculator() {
 
   return (
     <div className="min-h-screen bg-white text-[#0b1626]">
-      {/* ===== Screen UI (Hidden on Print) ===== */}
       <div className="print:hidden">
         <header className="bg-[#000C1C] px-5 pb-24 pt-11 text-white">
           <div className="mx-auto max-w-[1080px]">
@@ -309,12 +323,9 @@ export default function ConstructionLoanCalculator() {
             </p>
           </div>
         </header>
-
         <main className="mx-auto -mt-16 mb-12 grid max-w-[1080px] items-start gap-5 px-5 lg:grid-cols-[1.15fr_.85fr]">
-          {/* Inputs */}
           <section className={card} aria-label="Inputs">
             <h2 className="mb-4 text-[17px] font-bold">Project information</h2>
-
             <div className="mb-6">
               <div className="mb-2.5 flex items-center gap-2 text-sm font-semibold">
                 <label htmlFor="own">Do you own the property?</label>
@@ -358,7 +369,7 @@ export default function ConstructionLoanCalculator() {
               <button onClick={openReport} className="flex-1 rounded-lg border border-[#236193] bg-[#236193] py-2.5 font-semibold text-white hover:bg-[#1c5079]">
                 View report
               </button>
-              <button onClick={() => { setV(DEFAULTS); setOwn('refi'); }} className="flex-1 rounded-lg border border-[#236193] py-2.5 font-semibold text-[#236193] hover:bg-[#e8f0f7]">
+              <button onClick={resetDefaults} className="flex-1 rounded-lg border border-[#236193] py-2.5 font-semibold text-[#236193] hover:bg-[#e8f0f7]">
                 Reset
               </button>
             </div>
