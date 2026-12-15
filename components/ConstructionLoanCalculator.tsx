@@ -292,7 +292,7 @@ function ReportBody({ r, v, buy, date }: { r: Calc; v: Values; buy: boolean; dat
         </tbody>
       </table>
       <p className="mt-3.5 text-xs text-slate-500">
-        Estimate only. Not a loan offer. Assumes a loan of up to 80% of the completed value, limited to the total project cost, repaid over a {r.yearsText} term after construction.
+        Estimate only. Not a loan offer. Assumes a loan of up to 80% of the completed value, limited to the total project cost, repaid over {r.yearsText} after construction.
       </p>
     </>
   );
