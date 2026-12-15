@@ -3,44 +3,70 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 
-type Key = 'owed' | 'cost' | 'val' | 'mo' | 'rate';
+type Key = 'owed' | 'cost' | 'val' | 'mo' | 'rate' | 'term';
 
-// Separate defaults per mode so the two tabs never share/mix values.
-const DEFAULTS_REFI: Record<Key, number> = {
-  owed: 300000,   // Amount owed
-  cost: 1500000,  // Cost of construction
-  val: 1800000,   // Value when complete
-  mo: 348,        // 29 years (field stores months)
-  rate: 6.5,
+// Construction length (mo, in months) and loan term (term, in years) are two
+// separate inputs:
+//   mo   = how long construction takes (interest-only period)
+//   term = how long principal + interest is repaid AFTER construction
+// mo is null when the client has not supplied a construction length.
+type Values = {
+  owed: number;
+  cost: number;
+  val: number;
+  mo: number | null;
+  rate: number;
+  term: number;
 };
-const DEFAULTS_BUY: Record<Key, number> = {
-  owed: 400000,   // Amount for land
-  cost: 1500000,  // Cost of construction
-  val: 1900000,   // Value when complete
-  mo: 18,         // 18 months
-  rate: 6.5,
+
+// Client-supplied defaults (email). Separate objects per mode so the two
+// tabs never share or mix values.
+const DEFAULTS_BUY: Values = {
+  owed: 400000,   // Cost of land
+  cost: 1500000,  // Cost of construction project
+  val: 1900000,   // Value of home when complete
+  mo: 18,         // Length of project: 18 months
+  rate: 6.5,      // 6.50%
+  term: 29,       // Loan term: 29 years
+};
+const DEFAULTS_REFI: Values = {
+  owed: 300000,   // Amount owed
+  cost: 1500000,  // Cost of construction project
+  val: 1800000,   // Value of home when complete
+  // NEEDS CLIENT CONFIRMATION: the client did not give a construction length
+  // for refinance. Left blank rather than invented. It does not affect any
+  // payment figure; it only appears as text in the report and email.
+  mo: null,
+  rate: 6.5,      // 6.50%
+  term: 29,       // Loan term: 29 years
 };
 const MAX_LTV = 0.8;
-const TOTAL_TERM_MONTHS = 360;
 const MONEY_MAX = 5_000_000;
 const MONEY_TICKS = ['$0', '$1.25m', '$2.5m', '$3.75m', '$5m'];
 
-const FIELDS: {
+type FieldDef = {
   k: Key; label: string; min: number; max: number; step: number;
   prefix?: string; suffix?: string; ticks: string[]; help: string;
-}[] = [
-  { k: 'owed', label: 'Amount you owe on home', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
+};
+
+const FIELDS: Record<Key, FieldDef> = {
+  owed: { k: 'owed', label: 'Amount you owe on home', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Enter the amount you currently owe on your home. In a refinance this becomes your down payment.' },
-  { k: 'cost', label: 'Cost of construction project', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
+  cost: { k: 'cost', label: 'Cost of construction project', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Please enter the cost of the construction project you are planning.' },
-  { k: 'val', label: 'Value of home when complete', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
+  val: { k: 'val', label: 'Value of home when complete', min: 0, max: MONEY_MAX, step: 5000, prefix: '$', ticks: MONEY_TICKS,
     help: 'Enter the estimated appraised value of your home once construction is finished. Lenders base the maximum loan on this number.' },
-  // mo max widened from 60 -> 360 so the 348-month (29-year) refinance default is valid & visible.
-  { k: 'mo', label: 'Length of project (months)', min: 1, max: 360, step: 1, suffix: 'mo', ticks: ['1', '120', '240', '360'],
+  // Construction length only. Back to a construction-sized range (it was
+  // widened to 360 only to hold a 348-month value that was really the loan term).
+  mo: { k: 'mo', label: 'Length of project (months)', min: 1, max: 60, step: 1, suffix: 'mo', ticks: ['1', '20', '40', '60'],
     help: 'How many months you expect construction to take. You pay interest only during this time.' },
-  { k: 'rate', label: 'Interest rate', min: 0, max: 10, step: 0.125, suffix: '%', ticks: ['0%', '3%', '6%', '10%'],
+  rate: { k: 'rate', label: 'Interest rate', min: 0, max: 10, step: 0.125, suffix: '%', ticks: ['0%', '3%', '6%', '10%'],
     help: 'The annual interest rate you expect on the loan. Check current rates with your lender.' },
-];
+  term: { k: 'term', label: 'Loan term (years)', min: 1, max: 30, step: 1, suffix: 'yrs', ticks: ['1', '10', '20', '30'],
+    help: 'How many years you repay principal and interest after construction is complete. This is separate from the length of the construction project.' },
+};
+
+const PROJECT_KEYS: Key[] = ['owed', 'cost', 'val', 'mo'];
 
 const LAND_HELP =
   'Enter the purchase price of the land. It is added to the construction cost to get your total project cost.';
@@ -49,6 +75,26 @@ const m0 = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 const m2 = (n: number) =>
   '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = (n: number) => `${Number(n.toFixed(1))}%`;
+// 6.5 -> "6.50%", 6.125 -> "6.125%"
+const ratePct = (n: number) =>
+  `${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}%`;
+const termText = (months: number) => {
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+  const ys = `${y} ${y === 1 ? 'year' : 'years'}`;
+  return m ? `${ys} and ${m} ${m === 1 ? 'month' : 'months'}` : ys;
+};
+const projectText = (mo: number | null) =>
+  mo == null ? 'Not provided' : `${mo} ${mo === 1 ? 'month' : 'months'}`;
+
+function useToday() {
+  // Set after mount so server and browser render the same HTML.
+  const [date, setDate] = useState('');
+  useEffect(() => {
+    setDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
+  }, []);
+  return date;
+}
 
 /* ---------- Help popup ---------- */
 function Help({ title, text }: { title: string; text: string }) {
@@ -94,10 +140,22 @@ function Help({ title, text }: { title: string; text: string }) {
 
 /* ---------- Slider + number input ---------- */
 function Field({ f, value, onChange, label, help }: {
-  f: (typeof FIELDS)[number]; value: number; onChange: (v: number) => void; label?: string; help?: string;
+  f: FieldDef; value: number | null; onChange: (v: number) => void; label?: string; help?: string;
 }) {
   const title = label ?? f.label;
-  const fill = Math.min(100, Math.max(0, ((value - f.min) / (f.max - f.min)) * 100));
+  // While the box is focused, show exactly what the user types. Otherwise show
+  // the stored value (rate always with 2 decimals, e.g. 6.50). This is what
+  // makes Reset refresh the boxes immediately.
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown =
+    draft ?? (value == null ? '' : f.k === 'rate' ? value.toFixed(Math.max(2, (String(value).split('.')[1] ?? '').length)) : String(value));
+  const sliderValue = value == null ? f.min : Math.min(Math.max(value, f.min), f.max);
+  const fill = Math.min(100, Math.max(0, ((sliderValue - f.min) / (f.max - f.min)) * 100));
+  const clamp = (v: number) => {
+    if (isNaN(v) || v < 0) v = 0;
+    if (f.k === 'mo' || f.k === 'term' || f.k === 'rate') v = Math.min(f.max, Math.max(f.min, v));
+    return v;
+  };
   return (
     <div className="mb-6 print:hidden">
       <div className="mb-2.5 flex items-center justify-between gap-3">
@@ -113,12 +171,14 @@ function Field({ f, value, onChange, label, help }: {
             min={0}
             step={f.step}
             inputMode="decimal"
-            value={value}
+            value={shown}
+            placeholder={value == null ? '—' : undefined}
+            onFocus={() => setDraft(shown)}
+            onBlur={() => setDraft(null)}
             onChange={(e) => {
-              let v = parseFloat(e.target.value);
-              if (isNaN(v) || v < 0) v = 0;
-              if (f.k === 'mo') v = Math.min(f.max, Math.max(f.min, v));
-              onChange(v);
+              setDraft(e.target.value);
+              if (e.target.value === '') return; // let the user clear and retype
+              onChange(clamp(parseFloat(e.target.value)));
             }}
             className="w-[120px] bg-transparent px-1 py-2 text-right font-bold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
@@ -131,7 +191,7 @@ function Field({ f, value, onChange, label, help }: {
         min={f.min}
         max={f.max}
         step={f.step}
-        value={Math.min(value, f.max)}
+        value={sliderValue}
         onChange={(e) => onChange(+e.target.value)}
         style={{ background: `linear-gradient(to right,#236193 ${fill}%,#dde4ec ${fill}%)` }}
         className="h-1.5 w-full cursor-pointer appearance-none rounded-md outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#236193]
@@ -150,41 +210,42 @@ function Field({ f, value, onChange, label, help }: {
 /* ---------- Calculation ---------- */
 type Calc = {
   totalCost: number; loan: number; down: number; initial: number; final: number;
-  pi: number; yearsText: string; ltv: number;
+  pi: number; termMonths: number; yearsText: string; ltv: number;
 };
 
-export function calculateConstructionLoan(v: Record<Key, number>, buy: boolean): Calc {
-  const { owed, cost, val, mo, rate } = v;
+export function calculateConstructionLoan(v: Values, buy: boolean): Calc {
+  const { owed, cost, val, rate, term } = v;
 
+  // Purchase: land + construction. Refinance: construction (existing model).
   const totalCost = buy ? owed + cost : cost;
 
+  // Max loan: 80% of completed value, never more than the total project cost.
   const loan = Math.max(0, Math.min(totalCost, MAX_LTV * val));
 
   const down = buy ? Math.max(0, totalCost - loan) : Math.max(0, owed + cost - loan);
 
   const mr = rate / 100 / 12;
 
+  // Interest only on the amount funded at closing (loan beyond construction draws)...
   const initialDraw = Math.max(0, loan - cost);
   const initial = initialDraw * mr;
 
+  // ...rising to interest only on the full loan by the end of construction.
   const final = loan * mr;
 
-  const termMonths = Math.max(1, TOTAL_TERM_MONTHS - mo);
+  // Principal + interest over the loan term entered (e.g. 29 years = 348
+  // payments). Construction length is NOT subtracted: it is a separate input.
+  const termMonths = Math.max(1, Math.round(term * 12));
   const pi = mr === 0 ? loan / termMonths : (loan * mr) / (1 - Math.pow(1 + mr, -termMonths));
-  const yearsText = `${Math.floor(termMonths / 12)} years and ${termMonths % 12} months`;
+  const yearsText = termText(termMonths);
 
   const ltv = val ? (loan / val) * 100 : 0;
 
-  return { totalCost, loan, down, initial, final, pi, yearsText, ltv };
+  return { totalCost, loan, down, initial, final, pi, termMonths, yearsText, ltv };
 }
 
 /* ---------- Report content ---------- */
-function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boolean }) {
-  const [date, setDate] = useState('');
-  useEffect(() => {
-    setDate(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
-  }, []);
-
+function ReportBody({ r, v, buy, date }: { r: Calc; v: Values; buy: boolean; date: string }) {
   const summary: [string, string][] = [
     ['Do you own the property?', buy ? 'No, buying land' : 'Yes, this is a refinance'],
     [buy ? 'Cost of land' : 'Amount you owe on home', m2(v.owed)],
@@ -194,22 +255,30 @@ function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boole
     ['Down payment', m2(r.down)],
     ['Loan amount', m2(r.loan)],
     ['Loan-to-value', pct(r.ltv)],
-    ['Interest rate', `${v.rate}%`],
-    ['Length of project (months)', `${v.mo}`],
+    ['Interest rate', ratePct(v.rate)],
+    ['Construction period (length of project)', projectText(v.mo)],
+    ['Loan term (after construction)', r.yearsText],
     ['Initial interest only payment', m2(r.initial)],
     ['Final interest only payment', m2(r.final)],
     ['Principal and interest payment', `${m2(r.pi)} for ${r.yearsText}`],
   ];
 
+  const construction =
+    v.mo == null
+      ? 'by the end of construction'
+      : `by the end of construction, which is estimated to take ${projectText(v.mo)}`;
+
   return (
     <>
       <h2 className="mb-1.5 text-[22px] font-bold text-[#000C1C]">Construction loan report</h2>
-      <p className="mb-3.5 text-[13px] text-slate-500">Prepared {date}</p>
+      <p className="mb-3.5 text-[13px] text-slate-500">
+        {buy ? 'Purchase (buying land)' : 'Refinance'}{date && ` · Prepared ${date}`}
+      </p>
       <p className="mb-1.5 font-semibold">
         The maximum loan for your project, based on your inputs, is {m2(r.loan)}.
       </p>
       <p className="mb-4 text-[13px] text-slate-500">
-        This loan has an initial interest only payment of {m2(r.initial)}. This increases to {m2(r.final)} by the end of construction which is estimated to take {v.mo} months to complete. When construction is complete the principal and interest payment will change to {m2(r.pi)} for {r.yearsText}.
+        This loan has an initial interest only payment of {m2(r.initial)}. This increases to {m2(r.final)} {construction}. When construction is complete the principal and interest payment will change to {m2(r.pi)} for {r.yearsText}.
       </p>
       <h3 className="mb-2 border-t border-slate-200 pt-4 text-[17px] font-bold text-[#000C1C]">Results summary</h3>
       <table className="w-full text-sm">
@@ -223,20 +292,46 @@ function ReportBody({ r, v, buy }: { r: Calc; v: Record<Key, number>; buy: boole
         </tbody>
       </table>
       <p className="mt-3.5 text-xs text-slate-500">
-        Estimate only. Not a loan offer. Assumes a loan of up to 80% of the completed value, limited to the total project cost, and a 30-year total term.
+        Estimate only. Not a loan offer. Assumes a loan of up to 80% of the completed value, limited to the total project cost, repaid over a {r.yearsText} term after construction.
       </p>
     </>
   );
 }
 
+/* ---------- Email (mailto) ---------- */
+function buildEmailBody(r: Calc, v: Values, buy: boolean) {
+  const lines = [
+    'Here is the Construction Loan Estimate summary:',
+    '',
+    `- Calculator mode: ${buy ? 'Purchase - buying land' : 'Refinance'}`,
+    `- ${buy ? 'Cost of land' : 'Amount owed on home'}: ${m2(v.owed)}`,
+    `- Cost of construction: ${m2(v.cost)}`,
+    ...(buy ? [`- Total project cost (land + construction): ${m2(r.totalCost)}`] : []),
+    `- Value when complete: ${m2(v.val)}`,
+    `- Construction period (length of project): ${projectText(v.mo)}`,
+    `- Loan term (after construction): ${r.yearsText}`,
+    `- Interest rate: ${ratePct(v.rate)}`,
+    `- Maximum loan amount: ${m2(r.loan)}`,
+    `- Down payment: ${m2(r.down)}`,
+    `- Loan-to-value: ${pct(r.ltv)}`,
+    `- Initial interest-only payment: ${m2(r.initial)}`,
+    `- Final interest-only payment: ${m2(r.final)}`,
+    `- Principal & interest payment: ${m2(r.pi)} per month for ${r.yearsText}`,
+    '',
+    'Estimate only. Not a loan offer.',
+  ];
+  return lines.join('\r\n');
+}
+
 /* ---------- Page ---------- */
 export default function ConstructionLoanCalculator() {
   const [own, setOwn] = useState<'refi' | 'buy'>('refi');
-  // Per-tab state — edits in one tab never leak into the other.
-  const [refiV, setRefiV] = useState<Record<Key, number>>(DEFAULTS_REFI);
-  const [buyV, setBuyV] = useState<Record<Key, number>>(DEFAULTS_BUY);
+  // Per-tab state: edits in one tab never leak into the other.
+  const [refiV, setRefiV] = useState<Values>({ ...DEFAULTS_REFI });
+  const [buyV, setBuyV] = useState<Values>({ ...DEFAULTS_BUY });
   const [showReport, setShowReport] = useState(false);
   const reportRef = useRef<HTMLElement>(null);
+  const date = useToday();
 
   const buy = own === 'buy';
   const v = buy ? buyV : refiV;
@@ -246,8 +341,8 @@ export default function ConstructionLoanCalculator() {
 
   // Reset restores defaults for the *currently selected* tab only.
   const resetDefaults = () => {
-    if (buy) setBuyV(DEFAULTS_BUY);
-    else setRefiV(DEFAULTS_REFI);
+    if (buy) setBuyV({ ...DEFAULTS_BUY });
+    else setRefiV({ ...DEFAULTS_REFI });
   };
 
   const r = useMemo(() => calculateConstructionLoan(v, buy), [v, buy]);
@@ -260,7 +355,7 @@ export default function ConstructionLoanCalculator() {
       buy ? 'Total project cost minus the loan amount. This is the amount you put in yourself.' : 'The amount you put in yourself.'],
     ['Loan amount', m0(r.loan), 'The most you can borrow: up to 80% of the completed value, limited to the total project cost.'],
     ['Loan-to-value', pct(r.ltv), 'The loan amount as a percentage of the value of the home when complete.'],
-    ['Term', r.yearsText, 'The years left to repay after construction ends, out of a 30-year total term.'],
+    ['Term', r.yearsText, 'The years you repay principal and interest after construction ends.'],
     ['Initial interest only payment', m2(r.initial), 'Your monthly payment on the first amount drawn.'],
     ['Final interest only payment', m2(r.final), 'Your monthly payment once the full loan has been drawn.'],
     ['Principal and interest payment', m2(r.pi), 'Your monthly payment after construction.'],
@@ -280,25 +375,11 @@ export default function ConstructionLoanCalculator() {
 
   const printReport = () => window.print();
 
+  // Opens the visitor's email app with the report filled in. Nothing is sent
+  // until the visitor presses Send in their email app.
   const handleEmailReport = () => {
     const subject = encodeURIComponent('Construction Loan Estimate Report');
-    const body = encodeURIComponent(
-      `Here is the Construction Loan Estimate summary:\n\n` +
-      `- Property Status: ${buy ? 'Buying Land' : 'Refinance'}\n` +
-      `- ${buy ? 'Cost of Land' : 'Amount Owed'}: ${m2(v.owed)}\n` +
-      `- Cost of Construction: ${m2(v.cost)}\n` +
-      (buy ? `- Total Project Cost: ${m2(r.totalCost)}\n` : '') +
-      `- Value When Complete: ${m2(v.val)}\n` +
-      `- Down Payment: ${m2(r.down)}\n` +
-      `- Max Loan Amount: ${m2(r.loan)}\n` +
-      `- Loan-to-Value: ${pct(r.ltv)}\n` +
-      `- Interest Rate: ${v.rate}%\n` +
-      `- Project Length: ${v.mo} months\n` +
-      `- Initial Payment: ${m2(r.initial)}\n` +
-      `- Final Interest Payment: ${m2(r.final)}\n` +
-      `- P&I Payment: ${m2(r.pi)} for ${r.yearsText}\n\n` +
-      `Estimate only. Not a loan offer.`
-    );
+    const body = encodeURIComponent(buildEmailBody(r, v, buy));
     window.location.href = `mailto:ken.j.schmidt@huntington.com?subject=${subject}&body=${body}`;
   };
 
@@ -342,19 +423,20 @@ export default function ConstructionLoanCalculator() {
               </select>
             </div>
 
-            {FIELDS.slice(0, 4).map((f) => (
+            {PROJECT_KEYS.map((k) => (
               <Field
-                key={f.k}
-                f={f}
-                value={v[f.k]}
-                onChange={set(f.k)}
-                label={f.k === 'owed' && buy ? 'Cost of land' : undefined}
-                help={f.k === 'owed' && buy ? LAND_HELP : undefined}
+                key={k}
+                f={FIELDS[k]}
+                value={v[k]}
+                onChange={set(k)}
+                label={k === 'owed' && buy ? 'Cost of land' : undefined}
+                help={k === 'owed' && buy ? LAND_HELP : undefined}
               />
             ))}
 
             <h2 className="mb-4 mt-7 border-t border-slate-200 pt-5 text-[17px] font-bold">Loan information</h2>
-            <Field f={FIELDS[4]} value={v.rate} onChange={set('rate')} />
+            <Field f={FIELDS.rate} value={v.rate} onChange={set('rate')} />
+            <Field f={FIELDS.term} value={v.term} onChange={set('term')} />
 
             <div className="mt-1 rounded-xl bg-[#e8f0f7] px-4 py-1.5">
               {calcRows.map(([t, val, help]) => (
@@ -376,7 +458,7 @@ export default function ConstructionLoanCalculator() {
             <p className="mt-3.5 text-xs text-slate-500">
               Estimate only. The loan is capped at 80% of the completed value or the total project cost, whichever is lower.
               When buying land, the total project cost is the cost of land plus the cost of construction.
-              Total term is 30 years, with funds drawn evenly over the project.
+              You pay interest only during construction, then principal and interest over the loan term.
             </p>
           </section>
 
@@ -428,7 +510,7 @@ export default function ConstructionLoanCalculator() {
                     Hide
                   </button>
                 </div>
-                <ReportBody r={r} v={v} buy={buy} />
+                <ReportBody r={r} v={v} buy={buy} date={date} />
               </section>
             )}
           </div>
@@ -453,7 +535,7 @@ export default function ConstructionLoanCalculator() {
         </div>
 
         <div className="mb-8">
-          <ReportBody r={r} v={v} buy={buy} />
+          <ReportBody r={r} v={v} buy={buy} date={date} />
         </div>
 
         <div className="mt-12 border-t border-gray-300 pt-4 text-[10px] text-gray-500 text-center">
@@ -462,7 +544,7 @@ export default function ConstructionLoanCalculator() {
             Rates, terms, and fees are subject to change. Program restrictions apply.
           </p>
           <p>
-            Generated on {new Date().toLocaleDateString('en-US')}.
+            Generated on {date}.
             For questions, contact Ken J. Schmidt at 630-479-8545.
           </p>
         </div>
