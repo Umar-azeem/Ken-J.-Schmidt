@@ -22,8 +22,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function LoanProcessPage() {
-  // const APPLY_URL = "https://www.huntington.com/mortgage/schmidt-ken";
-  const APPLY_URL = "/contact"
+   const APPLY_URL = "https://www.huntington.com/mortgage/schmidt-ken";
+  // const APPLY_URL = "/contact"
   return (
     <div className="font-sans bg-white text-gray-800 overflow-x-hidden">
       {/* Hero Section */}
@@ -454,6 +454,7 @@ export default function LoanProcessPage() {
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               <Link
                 href={APPLY_URL}
+                target="_blank"
                 className="inline-flex items-center justify-center gap-2 bg-white text-[#1470AF] px-6 py-3 sm:px-8 sm:py-4 rounded-xl font-bold hover:bg-gray-100 transition-transform hover:-translate-y-1 shadow-xl text-sm sm:text-base"
               >
                 Apply Now

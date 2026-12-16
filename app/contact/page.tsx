@@ -157,7 +157,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Coverage Area</p>
-                    <span className="text-slate-700 font-medium">Illinois</span>
+                    <span className="text-slate-700 font-medium">Illinois, Wisconsin and many other eligible states</span>
                   </div>
                 </div>
                 

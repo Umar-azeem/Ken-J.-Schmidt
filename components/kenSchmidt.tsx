@@ -302,7 +302,8 @@ export default function KenSchmidt() {
                   Let's discuss your mortgage needs
                 </p>
                 <Button asChild className="bg-[#236193] hover:bg-[#1a4a70] text-white w-full py-6 rounded-xl text-lg">
-                  <Link href="/contact">
+                  <Link href="https://www.huntington.com/mortgage/Schmidt-Ken
+">
                     Apply Now
                   </Link>
                 </Button>

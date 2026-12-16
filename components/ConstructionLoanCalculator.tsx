@@ -394,9 +394,9 @@ export default function ConstructionLoanCalculator() {
   const card = 'rounded-2xl border border-slate-400 bg-white p-6 shadow-[0_4px_18px_rgba(0,12,28,0.06)]';
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1626]">
+    <div className="min-h-screen bg-white text-[#0b1626] ">
       <div className="print:hidden">
-        <header className="bg-[#000C1C] px-5 pb-24 pt-11 text-white">
+        <header className="bg-[#000C1C] px-5 pb-24 pt-20 text-white">
           <div className="mx-auto max-w-[1080px]">
             <h2 className="mb-2 text-[clamp(26px,4vw,38px)] font-bold tracking-tight">Construction loan calculator</h2>
             <p className="max-w-[560px] text-[#a9bdd1]">
