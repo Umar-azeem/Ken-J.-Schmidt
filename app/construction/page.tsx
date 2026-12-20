@@ -187,13 +187,13 @@ export default function ConstructionLoansPage() {
   return (
     <main className="bg-white text-[#000C1C]">
       <ConstructionLoanCalculator />
-      <Hero />
-      <Intro />
-      <Benefits />
-      <Process />
-      <Faq />
-      <AboutKen />
-      <Disclaimer />
+      {/* <Hero /> */}
+      {/* <Intro /> */}
+      {/* <Benefits />
+      <Process /> */}
+      {/* <Faq /> */}
+      {/* <AboutKen /> */}
+      {/* <Disclaimer /> */}
     </main>
   )
 }
