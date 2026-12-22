@@ -204,6 +204,40 @@ function LoanProgramsContent() {
         </div>
       )}
 
+      {/* No program selected: show every program so the page is never blank */}
+      {!selectedProgram && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {loanPrograms.map((program) => {
+              const Icon = getIconComponent(program.icon);
+              return (
+                <button
+                  key={program.id}
+                  type="button"
+                  onClick={() => handleProgramClick(program)}
+                  className="flex flex-col text-left bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition"
+                >
+                  <span className="flex items-center gap-3 mb-3">
+                    <span className="p-2 bg-[#000C1C]/10 rounded-lg">
+                      <Icon className="w-6 h-6 text-[#000C1C]" />
+                    </span>
+                    <span className="text-lg font-semibold text-gray-900">
+                      {program.title}
+                    </span>
+                  </span>
+                  <span className="text-sm text-gray-600 line-clamp-3">
+                    {program.description}
+                  </span>
+                  <span className="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#236193]">
+                    Learn More <Icons.ArrowRight className="w-4 h-4" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <style jsx>{`
         @keyframes fadeIn {
           from {

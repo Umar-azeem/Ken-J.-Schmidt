@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://kenschmidtmortgage.com/construction-loans' },
 }
 
-// Change if your contact page uses a different route.
 const CONTACT_HREF = '/contact'
 
 const button =
@@ -18,7 +17,6 @@ const button =
 const wrap = 'mx-auto max-w-6xl px-6 py-16 md:py-24'
 const h2 = 'text-3xl font-semibold tracking-tight md:text-4xl'
 
-// Paste your approved answers, word for word, into each `answer`.
 const faqs = [
   { question: 'Can I include the cost of purchasing land?', answer: '' },
   { question: 'Do I need to own the lot before applying?', answer: '' },
@@ -121,7 +119,6 @@ function Process() {
 }
 
 function Faq() {
-  // Structured data is emitted only once every answer is filled in.
   const jsonLd = faqs.every((f) => f.answer) && {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -187,13 +184,13 @@ export default function ConstructionLoansPage() {
   return (
     <main className="bg-white text-[#000C1C]">
       <ConstructionLoanCalculator />
-      {/* <Hero /> */}
-      {/* <Intro /> */}
-      {/* <Benefits />
-      <Process /> */}
-      {/* <Faq /> */}
-      {/* <AboutKen /> */}
-      {/* <Disclaimer /> */}
+      <Hero /> 
+      <Intro /> 
+      <Benefits />
+      <Process />
+      <Faq />
+      <AboutKen />
+      <Disclaimer />
     </main>
   )
 }

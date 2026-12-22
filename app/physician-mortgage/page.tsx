@@ -22,15 +22,8 @@ import {
 } from "lucide-react";
 import FAQSection from "@/components/FAQSection";
 
-/* ============================================================
-   APPLY NOW DESTINATION
-   ------------------------------------------------------------
-   ⚠️ REPLACE the value below with the EXACT url used on
-      app/loan-process/page.tsx (the mortgage application site).
-   Until then it falls back to /contact so nothing is broken.
-   ============================================================ */
-const APPLY_URL = "/contact"; // <-- swap with the exact Loan Process application URL
-const IS_EXTERNAL_APPLY = /^https?:\/\//i.test(APPLY_URL);
+// Every "Apply Now" button on this page opens Ken's Huntington application page.
+const APPLY_URL = "https://www.huntington.com/mortgage/Schmidt-Ken";
 
 const benefits = [
   {
@@ -116,19 +109,16 @@ function LetsTalkButton({ label = "Let's Talk" }: { label?: string }) {
 }
 
 function ApplyNowButton({ label = "Apply Now" }: { label?: string }) {
-  const className =
-    "inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3 font-semibold text-white hover:bg-white/10 transition";
-
-  return IS_EXTERNAL_APPLY ? (
-    <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className={className}>
+  return (
+    <a
+      href={APPLY_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3 font-semibold text-white hover:bg-white/10 transition"
+    >
       {label}
       <ArrowUpRight className="h-4 w-4" />
     </a>
-  ) : (
-    <Link href={APPLY_URL} className={className}>
-      {label}
-      <ArrowUpRight className="h-4 w-4" />
-    </Link>
   );
 }
 
