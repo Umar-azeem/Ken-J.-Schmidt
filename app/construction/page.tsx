@@ -189,7 +189,7 @@ export default function ConstructionLoansPage() {
       <Benefits />
       <Process />
       <Faq />
-      <AboutKen />
+      {/* <AboutKen /> */}
       <Disclaimer />
     </main>
   )
