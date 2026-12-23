@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const data = {
-  title: "Your Mortgage\nLoan Officer",
+  title: "Your Mortgage\nBanker",
   subtitle: "Hi, I'm Ken J. Schmidt",
   description: "Premier mortgage lending professional with 25 years plus of experience and over three quarters of a billion dollars in funded loans. I understand that listening to short term and long term goals is essential in structuring a loan that will help meet your individual mortgage needs. Whether new to the process or an old pro, as a knowledgeable professional, I’m here to work with you towards a successful and timely loan closing. My team works with experienced processors, underwriters and closers to make the financing process a smooth and pleasurable experience. Welcome to Huntington, we’re here to help!",
   image: "/img/ken.png", // Make sure this matches your actual image file name in /public/img/

@@ -86,9 +86,8 @@ export default function HomePage() {
                   Location
                 </h3>
                 <p className="text-slate-600">
-                  Chicago, Illinois
-                  <br />
-                  Service Area: Illinois
+                  Coverage Area: Illinois, Wisconsin, and many other eligible states.
+                 
                 </p>
               </Card>
             </div>
