@@ -23,7 +23,7 @@ export default function PhysicianGuidanceSection() {
             <div className="relative aspect-[4/2] w-full overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <Image
                 src="/img/ken-p.png"   /* <-- swap in your image path */
-                alt="Ken Schmidt, Mortgage Loan Officer — Physician Mortgage Guidance"
+                alt="Ken Schmidt, Mortgage Banker — Physician Mortgage Guidance"
                 fill
                 className="object-cover"
                 priority
@@ -59,7 +59,7 @@ export default function PhysicianGuidanceSection() {
             </h2>
 
             <p className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
-              Ken Schmidt &nbsp;|&nbsp; Mortgage Loan Officer &nbsp;|&nbsp; NMLS #697466
+              Ken Schmidt &nbsp;|&nbsp; Mortgage Banker &nbsp;|&nbsp; NMLS #697466
             </p>
 
             <p className="text-lg leading-relaxed text-slate-700">

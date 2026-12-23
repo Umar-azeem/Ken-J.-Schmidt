@@ -148,7 +148,7 @@ export default function ContactPage() {
             {/* Contact Details */}
             <div>
               <h4 className="font-extrabold text-3xl text-[#000C1C] mb-1 tracking-tight">Ken J. Schmidt</h4>
-              <p className="text-[#236193] font-bold text-sm mb-8 tracking-wide uppercase">Mortgage Loan Officer</p>
+              <p className="text-[#236193] font-bold text-sm mb-8 tracking-wide uppercase">Mortgage Banker</p>
               
               <div className="space-y-6">
                 <div className="flex items-start gap-4 group">
