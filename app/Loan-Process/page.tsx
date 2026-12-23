@@ -81,7 +81,7 @@ export default function LoanProcessPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 text-center">
             <div className="p-4 sm:p-6 bg-white rounded-2xl shadow-sm">
               <div className="text-[#1470AF] text-2xl sm:text-3xl font-bold">
-                20+
+                25+
               </div>
               <div className="text-xs sm:text-sm text-gray-500">
                 Years Experience
