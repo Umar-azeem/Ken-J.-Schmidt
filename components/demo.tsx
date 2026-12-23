@@ -13,7 +13,7 @@ export default function MeetMarkCohen() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/img/ken-j.png"
-          alt="loan officer Background"
+          alt="Banker Background"
           fill
           className="object-cover"
           priority
@@ -38,7 +38,7 @@ export default function MeetMarkCohen() {
 
           {/* Title */}
           <h1 className="w-full text-5xl md:text-6xl lg:text-7xl font-extralight text-white leading-tight mb-6">
-            loan officer
+            Banker
           </h1>
 
           {/* Description */}
@@ -116,7 +116,7 @@ export default function HeroSection() {
         <div className="relative w-full h-full">
           <Image
             src="/img/ken-j.png"
-            alt="loan officer Background"
+            alt="Banker Background"
             fill
             className="object-cover md:object-cover"
             priority

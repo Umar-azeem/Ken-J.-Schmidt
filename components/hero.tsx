@@ -30,7 +30,7 @@ function Hero() {
         <div className="absolute inset-0 z-0">
           <Image
             src="/img/ken-j.png"
-            alt="loan officer Background"
+            alt="Banker Background"
             fill
             className="object-cover"
             priority
@@ -55,7 +55,7 @@ function Hero() {
 
             {/* Title */}
             <h1 className="w-full text-5xl md:text-6xl lg:text-5xl font-extralight text-white leading-tight mb-3">
-              LOAN OFFICER
+              Banker
             </h1>
 
             {/* Description */}

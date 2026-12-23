@@ -413,7 +413,7 @@ export default function LoanProcessPage() {
           <div className="mt-6 sm:mt-8 p-4 sm:p-6 bg-[#1470AF]/5 rounded-2xl border border-[#1470AF]/10">
             <p className="text-gray-600 text-sm sm:text-base">
               <span className="font-semibold">Ready to get started?</span>{" "}
-              Contact one of our experienced Loan Officers today to discuss your
+              Contact one of our experienced Bankers today to discuss your
               particular mortgage needs.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 mt-4 sm:mt-4">

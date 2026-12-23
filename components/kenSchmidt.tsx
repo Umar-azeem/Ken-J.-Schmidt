@@ -276,7 +276,7 @@ export default function KenSchmidt() {
                   Throughout his career, Ken has earned recognition as a leading
                   mortgage professional, including multiple years as a{" "}
                   <span className="font-semibold text-[#236193]">
-                    top-producing loan officer in the Chicago North Region
+                    top-producing Banker in the Chicago North Region
                   </span>{" "}
                   and recognition by{" "}
                   <span className="font-semibold text-[#236193]">

@@ -11,7 +11,7 @@ import NavigationMenuDemo from "@/components/NavigationMenuDemo";
 // import { GeistMono } from "geist/font/mono";
 
 export const metadata: Metadata = {
-  title: "Ken J Schmidt - Loan Officer | Chicago, IL",
+  title: "Ken J Schmidt - Banker | Chicago, IL",
   description:
     "Premier mortgage lending professional with 20+ years of experience. Specializing in construction loans, jumbo financing, and self-employed borrowers.",
   generator: "v0.app",

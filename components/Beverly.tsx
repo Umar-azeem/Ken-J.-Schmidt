@@ -120,7 +120,7 @@ export default function Beverly() {
           <p className="text-slate-600 text-sm mb-8 max-w-sm">
             Learn more about working with a{" "}
             <span className="underline font-semibold cursor-pointer text-slate-800">
-              Illinois loan officer
+              Illinois Banker
             </span>
             .
           </p>
