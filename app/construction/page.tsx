@@ -18,11 +18,30 @@ const wrap = 'mx-auto max-w-6xl px-6 py-16 md:py-24'
 const h2 = 'text-3xl font-semibold tracking-tight md:text-4xl'
 
 const faqs = [
-  { question: 'Can I include the cost of purchasing land?', answer: '' },
-  { question: 'Do I need to own the lot before applying?', answer: '' },
-  { question: 'Can I use my own builder?', answer: '' },
-  { question: 'Can I finance a luxury custom home?', answer: '' },
-  { question: 'Are one-time-close construction loans available outside Illinois?', answer: '' },
+  {
+    question: 'How much down payment is required for a one-time-close construction loan?',
+    answer:
+      "Down payment requirements vary by loan program and borrower qualifications. Commonly 10 to 20%. Existing land equity may also count toward the borrower's required contribution.",
+  },
+  {
+    question: 'What credit score do I need to qualify?',
+    answer: 'Credit score requirements depend on the lender and loan program.',
+  },
+  {
+    question: 'What debt-to-income ratio is required?',
+    answer:
+      'Many lenders evaluate debt-to-income ratios up to 43%. The allowable ratio depends on the loan program, credit profile, assets, and underwriting approval.',
+  },
+  {
+    question: 'How long do I have to complete construction?',
+    answer:
+      'Most construction loans allow approximately 12 months to 24 months to complete the home. Extensions may be available depending on the lender and loan agreement.',
+  },
+  {
+    question: 'What happens when construction is complete?',
+    answer:
+      "The construction portion of the one-time-close loan converts into permanent mortgage financing once construction is completed and the lender's applicable conversion requirements are satisfied. Borrowers generally do not need to apply for an entirely new mortgage or go through a second closing.",
+  },
 ]
 
 const benefits = [
@@ -130,17 +149,17 @@ function Faq() {
   }
 
   return (
-    <section className="bg-[#3B88C7]/10">
-      <div className={`${wrap} max-w-3xl`}>
-        <h2 className={h2}>Frequently asked questions</h2>
+    <section className="bg-[#000C1C] text-white">
+      <div className="mx-auto max-w-3xl px-6 pb-16 pt-36 md:pt-40">
+        <h2 className={h2}>Top 5 frequently asked questions</h2>
         <div className="mt-8 space-y-3">
           {faqs.map((f) => (
-            <details key={f.question} className="group rounded-lg bg-white p-5">
+            <details key={f.question} className="group rounded-lg bg-white p-5 text-[#000C1C]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
                 <h3 className="font-semibold">{f.question}</h3>
                 <span aria-hidden className="text-2xl text-[#3B88C7] transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 leading-relaxed">{f.answer || 'Please contact Ken to discuss this question.'}</p>
+              <p className="mt-3 leading-relaxed">{f.answer}</p>
             </details>
           ))}
         </div>
@@ -183,12 +202,13 @@ function Disclaimer() {
 export default function ConstructionLoansPage() {
   return (
     <main className="bg-white text-[#000C1C]">
+      
       <ConstructionLoanCalculator />
-      <Hero /> 
-      <Intro /> 
+      <Faq />
+      <Hero />
+      <Intro />
       <Benefits />
       <Process />
-      <Faq />
       {/* <AboutKen /> */}
       <Disclaimer />
     </main>

@@ -78,7 +78,7 @@ const MortgageLandingPage = () => {
               {/* White Profile Card */}
               <div className="absolute -bottom-6 sm:bottom-10 right-0 md:right-10 left-0 sm:left-auto mx-auto sm:mx-0 bg-white text-gray-900 p-5 sm:p-6 rounded-2xl shadow-2xl w-[85%] max-w-[280px] sm:w-72">
                 <h3 className="text-xl font-bold mb-2">Ken J. Schmidt</h3>
-                <p className="text-gray-600 text-sm mb-1">Mortgage Loan Officer</p>
+                <p className="text-gray-600 text-sm mb-1">Mortgage Banker</p>
                 <p className="text-gray-500 text-xs mb-2">NMLS ID: 697466</p>
                 
                 {/* Social Icons */}
