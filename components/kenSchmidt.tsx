@@ -232,8 +232,8 @@ export default function KenSchmidt() {
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
                 With{" "}
                 <span className="font-semibold text-[#236193]">
-                  more than 25 years of mortgage lending experience
-                </span>{" "}
+                  more than 20 years of mortgage lending experience
+                </span>
                 , Ken Schmidt has built his career helping individuals and
                 families navigate the home financing process with confidence.
               </p>
@@ -394,8 +394,7 @@ export default function KenSchmidt() {
                   className="bg-[#236193] hover:bg-[#1a4a70] text-white w-full py-6 rounded-xl text-lg"
                 >
                   <Link
-                    href="https://www.huntington.com/mortgage/Schmidt-Ken
-"
+                    href="https://www.huntington.com/mortgage/schmidt-ken"
                   >
                     Apply Now
                   </Link>
