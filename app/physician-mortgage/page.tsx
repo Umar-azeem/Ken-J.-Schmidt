@@ -162,7 +162,8 @@ export default function PhysicianMortgagePage() {
             {/* Trust strip */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 text-sm text-slate-400">
               <span className="flex items-center gap-2">
-                <Award className="h-4 w-4 text-[#236193]" /> 25+ Years Experience
+                <Award className="h-4 w-4 text-[#236193]" /> 20+ Years
+                Experience
               </span>
               <span className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-[#236193]" /> NMLS #697466
@@ -194,7 +195,9 @@ export default function PhysicianMortgagePage() {
                 <p className="text-sm font-semibold text-slate-900 leading-tight ">
                   MD · DO · DDS · DMD · DVM
                 </p>
-                <p className="text-xs text-slate-500">Residents &amp; Fellows Welcome</p>
+                <p className="text-xs text-slate-500">
+                  Residents &amp; Fellows Welcome
+                </p>
               </div>
             </div>
           </div>

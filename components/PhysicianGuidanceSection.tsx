@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Award, ArrowRight, Home, Stethoscope, FileText, ArrowUpRight } from "lucide-react";
+import {
+  Award,
+  ArrowRight,
+  Home,
+  Stethoscope,
+  FileText,
+  ArrowUpRight,
+} from "lucide-react";
 
 export default function PhysicianGuidanceSection() {
   return (
@@ -22,7 +29,7 @@ export default function PhysicianGuidanceSection() {
 
             <div className="relative aspect-[4/2] w-full overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <Image
-                src="/img/ken-p.png"   /* <-- swap in your image path */
+                src="/img/ken-p.png" /* <-- swap in your image path */
                 alt="Ken Schmidt, Mortgage Banker — Physician Mortgage Guidance"
                 fill
                 className="object-cover"
@@ -37,7 +44,7 @@ export default function PhysicianGuidanceSection() {
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-900 leading-tight">
-                  25+ Years Experience
+                  20+ Years Experience
                 </p>
                 <p className="text-xs text-slate-500">NMLS #697466</p>
               </div>
@@ -59,12 +66,16 @@ export default function PhysicianGuidanceSection() {
             </h2>
 
             <p className="text-sm font-semibold tracking-wide text-slate-500 uppercase">
-              Ken Schmidt &nbsp;|&nbsp; Mortgage Banker &nbsp;|&nbsp; NMLS #697466
+              Ken Schmidt &nbsp;|&nbsp; Mortgage Banker &nbsp;|&nbsp; NMLS
+              #697466
             </p>
 
             <p className="text-lg leading-relaxed text-slate-700">
-              With <span className="font-semibold text-[#236193]">more than 25 years of mortgage lending experience</span>,
-              Ken Schmidt helps borrowers navigate home financing decisions,
+              With{" "}
+              <span className="font-semibold text-[#236193]">
+                more than 25 years of mortgage lending experience
+              </span>
+              , Ken Schmidt helps borrowers navigate home financing decisions,
               including specialized mortgage options for medical professionals.
             </p>
 
@@ -106,7 +117,7 @@ export default function PhysicianGuidanceSection() {
                   href="/contact"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#236193] px-6 py-3 font-semibold text-white transition hover:bg-[#1a4a70]"
                 >
-                  Contact 
+                  Contact
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
 

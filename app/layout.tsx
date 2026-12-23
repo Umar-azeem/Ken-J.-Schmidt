@@ -13,7 +13,7 @@ import NavigationMenuDemo from "@/components/NavigationMenuDemo";
 export const metadata: Metadata = {
   title: "Ken J Schmidt - Loan Officer | Chicago, IL",
   description:
-    "Premier mortgage lending professional with 25+ years of experience. Specializing in construction loans, jumbo financing, and self-employed borrowers.",
+    "Premier mortgage lending professional with 20+ years of experience. Specializing in construction loans, jumbo financing, and self-employed borrowers.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -33,10 +33,8 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className="font-sans antialiased  min-h-screen flex flex-col">
-                <NavigationMenuDemo />
-        <main className="flex-1 ">
-          {children}
-        </main>
+        <NavigationMenuDemo />
+        <main className="flex-1 ">{children}</main>
         <Footer />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
