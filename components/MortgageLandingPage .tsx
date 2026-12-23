@@ -6,8 +6,8 @@ import Link from "next/link";
 const data = {
   title: "Your Mortgage\nBanker",
   subtitle: "Hi, I'm Ken J. Schmidt",
-  description: "Premier mortgage lending professional with 25 years plus of experience and over three quarters of a billion dollars in funded loans. I understand that listening to short term and long term goals is essential in structuring a loan that will help meet your individual mortgage needs. Whether new to the process or an old pro, as a knowledgeable professional, I’m here to work with you towards a successful and timely loan closing. My team works with experienced processors, underwriters and closers to make the financing process a smooth and pleasurable experience. Welcome to Huntington, we’re here to help!",
-  image: "/img/ken.png", // Make sure this matches your actual image file name in /public/img/
+  description: "Premier mortgage lending professional with 20 years plus of experience and over three quarters of a billion dollars in funded loans. I understand that listening to short term and long term goals is essential in structuring a loan that will help meet your individual mortgage needs. Whether new to the process or an old pro, as a knowledgeable professional, I’m here to work with you towards a successful and timely loan closing. My team works with experienced processors, underwriters and closers to make the financing process a smooth and pleasurable experience. Welcome to Huntington, we’re here to help!",
+  image: "/img/ken.png", 
 };
 
 const MortgageLandingPage = () => {
@@ -16,7 +16,6 @@ const MortgageLandingPage = () => {
       <div className="rounded-3xl bg-[#000C1C] m-2 text-white font-sans overflow-hidden relative">
         <main className="relative z-10 max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center px-4 sm:px-6 lg:px-8 pt-24 pb-20 gap-10">
           
-          {/* LEFT COLUMN: Text & Buttons */}
           <div className="flex-1 max-w-2xl w-full text-center lg:text-left">
             <div className="hidden md:flex flex-col">
               <p className="text-md font-bold tracking-[0.2em] mb-6 uppercase text-[#5bb8f5]">
