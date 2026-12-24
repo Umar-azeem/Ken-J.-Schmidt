@@ -381,10 +381,9 @@ export default function KenSchmidt() {
                 </div>
               </div>
 
-              {/* CTA Card */}
               <div className="bg-white rounded-2xl p-8 shadow-lg border border-slate-200 text-center">
                 <h3 className="text-xl font-bold text-slate-900 mb-3">
-                  Ready to Get Started?
+                  Ready to Get cdStarted?
                 </h3>
                 <p className="text-slate-600 mb-6 text-sm">
                   Let's discuss your mortgage needs
