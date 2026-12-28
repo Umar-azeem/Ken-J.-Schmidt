@@ -256,7 +256,6 @@ export default function ConstructionLoansPage() {
       <Parameters />
       <Faq />
       <ConstructionLoanCalculator />
-      {/* Hidden in print so the PDF contains only the loan report. */}
       <div className="print:hidden">
         <Intro />
         <Benefits />
