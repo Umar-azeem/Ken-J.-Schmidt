@@ -99,11 +99,11 @@ export default function Beverly() {
         {/* Bottom: white bg, centered content */}
         <div className="flex-1 bg-white px-6 py-10 text-center flex flex-col items-center">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-slate-700 mb-4">
-            Serving the Greater Chicago, Illinois
+            Serving the Greater Chicago, Illinois, Wisconsin and many other eligible states
           </p>
 
           <h2 className="text-[#236193] text-3xl font-bold tracking-wide uppercase leading-tight mb-6">
-            Service Area: Illinois
+            Service Area: Illinois, Wisconsin and many other eligible states
           </h2>
 
           <p className="text-slate-600 text-sm leading-relaxed mb-4 max-w-sm">
