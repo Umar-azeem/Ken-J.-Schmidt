@@ -165,7 +165,6 @@ export default function Email() {
         {field("email", "Email", { type: "email", autoComplete: "email", maxLength: 254, placeholder: "you@example.com" })}
         {field("phone", "Phone number", { type: "tel", autoComplete: "tel", maxLength: 20, placeholder: "(555) 555-5555" }, false)}
       </div>
-
       <div>
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#000C1C]">
           Message <span className="text-red-500">*</span>
