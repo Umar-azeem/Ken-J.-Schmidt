@@ -16,12 +16,8 @@ export const metadata: Metadata = {
     "Premier mortgage lending professional with 20+ years of experience. Specializing in construction loans, jumbo financing, and self-employed borrowers.",
   generator: "v0.app",
   icons: {
-    icon: [
-      { url: "/img/logo.png", media: "(prefers-color-scheme: light)" },
-      { url: "/img/logo.png", media: "(prefers-color-scheme: dark)" },
-      { url: "/img/logo.png", type: "image/svg+xml" },
-    ],
-    apple: "/img/logo.png",
+    icon: "/img/logo-icon.png",
+    apple: "/img/logo-icon.png",
   },
 };
 

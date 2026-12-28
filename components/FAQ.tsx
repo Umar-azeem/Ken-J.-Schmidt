@@ -15,9 +15,9 @@ const faqs = [
       "In many cases, we do not charge any lender origination fee. Fees can vary depending on the loan program and scenario, but we're always transparent upfront so there are no surprises.",
   },
   {
-    question: "Are you a direct lender or a broker?",
+    question: "Are you a direct lender or a Banker ?",
     answer:
-      "We combine the best of both worlds. We operate as a direct lender while offering the same loan programs and flexibility people associate with brokers. That means underwriting and processing are handled in-house, so you get better communication and faster decisions, without the layered broker points and fees that can come with some brokers.",
+      "We combine the best of both worlds. We operate as a direct lender while offering the same loan programs and flexibility people associate with Banker s. That means underwriting and processing are handled in-house, so you get better communication and faster decisions, without the layered Banker  points and fees that can come with some Banker s.",
   },
   {
     question: "Can I get approved if I'm self-employed or 1099?",
@@ -55,7 +55,7 @@ const faqs = [
   },
 ];
 
- function FAQ() {
+function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleFAQ = (index: number) => {

@@ -137,7 +137,7 @@ const LoanProductsCarousel: React.FC = () => {
                     <div className="flex items-center">
                       <img
                         className="w-20 h-20 object-contain"
-                        src="/img/logo.png"
+                        src="/img/logo.webp"
                         alt="logo"
                       />
                     </div>

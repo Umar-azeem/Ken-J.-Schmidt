@@ -1,5 +1,9 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+/* Scan only the folders that contain class names. */
+@source '../app/**/*.{ts,tsx}';
+@source '../components/**/*.{ts,tsx}';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -75,8 +79,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -164,7 +168,8 @@
 
 /* ── Floating orbs ── */
 @keyframes floatSlow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
   50% {
@@ -180,7 +185,9 @@
 .reveal > * {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .reveal.is-visible > * {
@@ -201,7 +208,11 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  background: radial-gradient(circle at 50% 50%, rgba(248, 250, 252, 0.5), transparent);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(248, 250, 252, 0.5),
+    transparent
+  );
 }
 
 /* Isometric base */
@@ -220,13 +231,13 @@
   position: absolute;
   inset: 0;
   background-color: #ffffff;
-  background-image: 
+  background-image:
     linear-gradient(rgba(35, 97, 147, 0.15) 1px, transparent 1px),
     linear-gradient(90deg, rgba(35, 97, 147, 0.15) 1px, transparent 1px);
   background-size: 40px 40px;
   border: 1px solid rgba(35, 97, 147, 0.2);
   border-radius: 12px;
-  box-shadow: 
+  box-shadow:
     -10px 15px 30px rgba(35, 97, 147, 0.08),
     inset 0 0 20px rgba(35, 97, 147, 0.03);
 }
@@ -236,9 +247,9 @@
   position: absolute;
   background: linear-gradient(135deg, #4f88c2, #236193);
   border-radius: 6px;
-  box-shadow: 
-    -6px 8px 0px #133653, /* 3D side shadow */
-    -12px 15px 20px rgba(35, 97, 147, 0.3); /* Drop shadow */
+  box-shadow:
+    -6px 8px 0px #133653,
+    /* 3D side shadow */ -12px 15px 20px rgba(35, 97, 147, 0.3); /* Drop shadow */
   animation: blockFloat 4s ease-in-out infinite alternate;
 }
 
@@ -340,23 +351,41 @@
   border-radius: 3px;
   margin-bottom: 8px;
 }
-.iso-blueprint-line.w-3-4 { width: 75%; }
-.iso-blueprint-line.w-1-2 { width: 50%; }
+.iso-blueprint-line.w-3-4 {
+  width: 75%;
+}
+.iso-blueprint-line.w-1-2 {
+  width: 50%;
+}
 
 /* ── Scene Keyframes ── */
 @keyframes floatScene {
-  0%, 100% { transform: rotateX(60deg) rotateZ(-45deg) translateY(0); }
-  50% { transform: rotateX(60deg) rotateZ(-45deg) translateY(-15px); }
+  0%,
+  100% {
+    transform: rotateX(60deg) rotateZ(-45deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(60deg) rotateZ(-45deg) translateY(-15px);
+  }
 }
 
 @keyframes blockFloat {
-  0% { margin-top: 0px; }
-  100% { margin-top: -10px; }
+  0% {
+    margin-top: 0px;
+  }
+  100% {
+    margin-top: -10px;
+  }
 }
 
 @keyframes floatBlueprint {
-  0%, 100% { transform: translateZ(80px) rotateZ(45deg) rotateX(-60deg) translateY(0); }
-  50% { transform: translateZ(80px) rotateZ(45deg) rotateX(-60deg) translateY(-10px); }
+  0%,
+  100% {
+    transform: translateZ(80px) rotateZ(45deg) rotateX(-60deg) translateY(0);
+  }
+  50% {
+    transform: translateZ(80px) rotateZ(45deg) rotateX(-60deg) translateY(-10px);
+  }
 }
 
 /* ── Utility: line clamp ── */
@@ -386,8 +415,9 @@
   body * {
     visibility: hidden;
   }
-  
-  #print-section, #print-section * {
+
+  #print-section,
+  #print-section * {
     visibility: visible;
   }
 
@@ -420,7 +450,8 @@
   }
 
   /* 3. Show ONLY the Print Container */
-  #print-container, #print-container * {
+  #print-container,
+  #print-container * {
     visibility: visible;
   }
 
@@ -434,7 +465,7 @@
 
   /* 4. Custom Header (Injected at top of every page) */
   #print-container::before {
-    content: "KEN J SCHMIDT | MORTGAGE BROKER";
+    content: "KEN J SCHMIDT | MORTGAGE Banker ";
     position: fixed;
     top: -70px;
     left: 0;
@@ -442,7 +473,7 @@
     text-align: center;
     font-size: 14px;
     font-weight: bold;
-    color: #000C1C;
+    color: #000c1c;
     border-bottom: 2px solid #236193;
     padding-bottom: 10px;
   }
@@ -462,6 +493,10 @@
   }
 
   /* 6. Page Break Rules */
-  .page-break-before { page-break-before: always; }
-  .avoid-break { page-break-inside: avoid; }
+  .page-break-before {
+    page-break-before: always;
+  }
+  .avoid-break {
+    page-break-inside: avoid;
+  }
 }

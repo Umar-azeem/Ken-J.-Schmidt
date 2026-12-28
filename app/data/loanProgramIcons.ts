@@ -1,0 +1,57 @@
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Building,
+  Building2,
+  Calculator,
+  CheckCircle,
+  ChevronDown,
+  CreditCard,
+  FileText,
+  HelpCircle,
+  Home,
+  Landmark,
+  LineChart,
+  Lock,
+  RefreshCw,
+  Shield,
+  Star,
+  TrendingDown,
+  TrendingUp,
+  Users,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+
+// Icons that loan programs can reference by name in loanPrograms.ts.
+// To use a new icon, import it here and add it to the map.
+const iconMap: Record<string, LucideIcon> = {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Building,
+  Building2,
+  Calculator,
+  CheckCircle,
+  ChevronDown,
+  CreditCard,
+  FileText,
+  HelpCircle,
+  Home,
+  Landmark,
+  LineChart,
+  Lock,
+  RefreshCw,
+  Shield,
+  Star,
+  TrendingDown,
+  TrendingUp,
+  Users,
+  X,
+};
+
+export const getLoanProgramIcon = (name: string): LucideIcon =>
+  iconMap[name] ?? HelpCircle;

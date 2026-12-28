@@ -1,9 +1,7 @@
 // app/page.tsx
-"use client";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { useEffect, useRef } from "react";
 import Email from "@/components/email";
 import MortgageLandingPage from "@/components/MortgageLandingPage ";
 import Community from "@/components/Community";
@@ -12,21 +10,6 @@ import CreditBuild from "@/components/CreditBuild";
 import FAQ from "@/components/FAQ";
 
 export default function HomePage() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (heroRef.current && contentRef.current) {
-        const scrollY = window.scrollY;
-        const translateY = scrollY * 0.5; // Text moves up as scroll increases
-        contentRef.current.style.transform = `translateY(${translateY}px)`;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <main className="flex-1">

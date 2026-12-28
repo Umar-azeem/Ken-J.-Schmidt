@@ -1,9 +1,9 @@
 // app/loan-programs/[slug]/page.tsx
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import * as Icons from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
 import { loanPrograms } from "@/app/data/loanPrograms";
+import { getLoanProgramIcon } from "@/app/data/loanProgramIcons";
 
 export async function generateStaticParams() {
   return loanPrograms.map((program) => ({
@@ -11,20 +11,19 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function LoanProgramDetailPage({
+export default async function LoanProgramDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const program = loanPrograms.find((p) => p.id === params.slug);
+  const { slug } = await params;
+  const program = loanPrograms.find((p) => p.id === slug);
 
   if (!program) {
     notFound();
   }
 
-  const IconComponent = Icons[
-    program.icon as keyof typeof Icons
-  ] as unknown as LucideIcon;
+  const IconComponent = getLoanProgramIcon(program.icon);
 
   return (
     <div className="min-h-screen py-12">
@@ -33,16 +32,14 @@ export default function LoanProgramDetailPage({
           href="/loan-programs"
           className="inline-flex items-center text-[#1470AF] hover:text-[#004d26] font-medium mb-8 transition group"
         >
-          <Icons.ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition" />
+          <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition" />
           Back to All Programs
         </Link>
 
         <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 md:p-8">
           <div className="flex items-center gap-4 mb-6">
             <div className="p-3 bg-[#1470AF]/10 rounded-full">
-              {IconComponent && (
-                <IconComponent className="w-8 h-8 text-[#1470AF]" />
-              )}
+              <IconComponent className="w-8 h-8 text-[#1470AF]" />
             </div>
             <div>
               <h1 className="text-3xl font-bold text-gray-900">
@@ -72,7 +69,7 @@ export default function LoanProgramDetailPage({
                       key={idx}
                       className="flex items-start gap-2 text-gray-700"
                     >
-                      <Icons.CheckCircle className="w-5 h-5 text-[#1470AF] flex-shrink-0 mt-0.5" />
+                      <CheckCircle className="w-5 h-5 text-[#1470AF] flex-shrink-0 mt-0.5" />
                       <span>{benefit}</span>
                     </li>
                   ))}
@@ -162,7 +159,7 @@ export default function LoanProgramDetailPage({
                       <details className="group">
                         <summary className="flex justify-between items-center w-full p-4 bg-gray-50 hover:bg-gray-100 cursor-pointer font-medium text-gray-900">
                           <span>{faq.question}</span>
-                          <Icons.ChevronDown className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" />
+                          <ChevronDown className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" />
                         </summary>
                         <div className="p-4 text-gray-700 border-t border-gray-200">
                           {faq.answer}
@@ -181,7 +178,7 @@ export default function LoanProgramDetailPage({
                 className="inline-flex items-center px-6 py-3 bg-[#000C1C] hover:bg-[#042146] text-white font-semibold rounded-lg transition"
               >
                 {program.ctaText || "Get Started"}
-                <Icons.ArrowRight className="ml-2 w-4 h-4" />
+                <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
               
             </div>

@@ -46,7 +46,7 @@ export default function ContactPage() {
           </div>
           
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight">
-            Let's Talk <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5bb8f5] to-[#236193]">Mortgages</span>
+            AVP Senior <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5bb8f5] to-[#236193]">Mortgage Loan Officer</span>
           </h1>
           
           <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
@@ -74,7 +74,7 @@ export default function ContactPage() {
             <div className="flex flex-col border-b border-slate-100 pb-8">
               <Link href="/" className="mb-8 inline-block hover:scale-105 transition-transform duration-300 origin-left">
                 <Image
-                  src="/img/logo.png"
+                  src="/img/logo.webp"
                   alt="Ken J. Schmidt Logo"
                   width={240}
                   height={120}

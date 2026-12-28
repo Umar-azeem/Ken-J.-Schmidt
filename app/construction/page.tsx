@@ -11,9 +11,12 @@ export const metadata: Metadata = {
 }
 
 const CONTACT_HREF = '/contact'
+const APPLY_HREF = 'https://www.huntington.com/mortgage/schmidt-ken'
 
 const button =
   'inline-block rounded-md bg-[#3B88C7] px-7 py-4 font-semibold text-[#000C1C] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B88C7] motion-reduce:transition-none'
+const buttonOutline =
+  'inline-block rounded-md border-2 border-white px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-[#000C1C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none'
 const wrap = 'mx-auto max-w-6xl px-6 py-16 md:py-24'
 const h2 = 'text-3xl font-semibold tracking-tight md:text-4xl'
 
@@ -74,8 +77,9 @@ const steps = [
 
 function Hero() {
   return (
-    <section className="bg-[#000C1C] bg-gradient-to-br from-[#000C1C] via-[#000C1C] to-[#3B88C7]/40 text-white">
-      <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2`}>
+    <section className="bg-[#000C1C] bg-gradient-to-br from-[#000C1C] via-[#000C1C] to-[#3B88C7]/40 text-white print:hidden">
+      {/* Extra top padding keeps the heading clear of the site menu. */}
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-36 md:pb-24 md:pt-40 lg:grid-cols-2">
         <div>
           <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
             One-Time-Close Construction Loans
@@ -85,7 +89,10 @@ function Hero() {
             Construction-to-permanent financing brings the loan for building your home and the mortgage
             that follows into a single loan with one closing.
           </p>
-          <Link href={CONTACT_HREF} className={`${button} mt-8`}>Discuss Your Construction Loan</Link>
+          <div className="mt-8 flex flex-col gap-4 text-center sm:flex-row">
+            <a href={APPLY_HREF} target="_blank" rel="noopener noreferrer" className={button}>Apply Now</a>
+            <Link href={CONTACT_HREF} className={buttonOutline}>Let&apos;s Talk</Link>
+          </div>
         </div>
         <svg viewBox="0 0 400 300" role="img" aria-label="Line drawing of a custom home under construction with exposed roof framing"
           className="w-full max-w-lg text-[#3B88C7]" fill="none" stroke="currentColor" strokeWidth="3">
@@ -151,8 +158,7 @@ function Process() {
 function Parameters() {
   return (
     <section className="bg-[#000C1C] text-white print:hidden">
-      {/* Extra top padding keeps the heading clear of the site menu. */}
-      <div className="mx-auto max-w-4xl px-6 pb-12 pt-36 md:pt-40">
+      <div className="mx-auto max-w-4xl px-6 pb-12 pt-16 md:pt-24">
         <h2 className={h2}>Top 5 One-Time-Close Construction Loan Parameters &amp; FAQs</h2>
         <h3 className="mt-10 text-2xl font-semibold">Top 5 general loan parameters</h3>
         <div className="mt-6 overflow-hidden rounded-lg bg-white text-[#000C1C]">
@@ -246,12 +252,12 @@ function Disclaimer() {
 export default function ConstructionLoansPage() {
   return (
     <main className="bg-white text-[#000C1C]">
+      <Hero />
       <Parameters />
       <Faq />
       <ConstructionLoanCalculator />
       {/* Hidden in print so the PDF contains only the loan report. */}
       <div className="print:hidden">
-        <Hero />
         <Intro />
         <Benefits />
         <Process />

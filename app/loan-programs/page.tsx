@@ -4,40 +4,9 @@
 import { Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import * as Icons from "lucide-react";
-import { loanPrograms, LoanProgram } from "@/app/data/loanPrograms";
-
-// Helper function to safely get icon component
-const getIconComponent = (
-  iconName: string,
-): React.ComponentType<{ className?: string }> => {
-  const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-    Shield: Icons.Shield,
-    Star: Icons.Star,
-    Building: Icons.Building,
-    Building2: Icons.Building2,
-    Home: Icons.Home,
-    RefreshCw: Icons.RefreshCw,
-    LineChart: Icons.LineChart,
-    TrendingDown: Icons.TrendingDown,
-    FileText: Icons.FileText,
-    Users: Icons.Users,
-    CreditCard: Icons.CreditCard,
-    Lock: Icons.Lock,
-    TrendingUp: Icons.TrendingUp,
-    HelpCircle: Icons.HelpCircle,
-    Activity: Icons.Activity,
-    BarChart3: Icons.BarChart3,
-    Calculator: Icons.Calculator,
-    Landmark: Icons.Landmark,
-    ArrowRight: Icons.ArrowRight,
-    CheckCircle: Icons.CheckCircle,
-    X: Icons.X,
-    ChevronDown: Icons.ChevronDown,
-    ArrowLeft: Icons.ArrowLeft,
-  };
-  return iconMap[iconName] || Icons.HelpCircle;
-};
+import { ArrowRight, CheckCircle, ChevronDown, X } from "lucide-react";
+import { loanPrograms, type LoanProgram } from "@/app/data/loanPrograms";
+import { getLoanProgramIcon } from "@/app/data/loanProgramIcons";
 
 function LoanProgramsLoading() {
   return (
@@ -86,13 +55,13 @@ function LoanProgramsContent() {
             className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition"
             aria-label="Close details"
           >
-            <Icons.X className="w-6 h-6" />
+            <X className="w-6 h-6" />
           </button>
 
           <div className="flex items-start gap-4 mb-6">
             <div className="p-3 bg-[#000C1C]/10 rounded-full">
               {(() => {
-                const Icon = getIconComponent(selectedProgram.icon);
+                const Icon = getLoanProgramIcon(selectedProgram.icon);
                 return <Icon className="w-8 h-8 text-[#000C1C]" />;
               })()}
             </div>
@@ -126,7 +95,7 @@ function LoanProgramsContent() {
                           key={idx}
                           className="flex items-start gap-2 text-gray-700"
                         >
-                          <Icons.CheckCircle className="w-5 h-5 text-[#000C1C] flex-shrink-0 mt-0.5" />
+                          <CheckCircle className="w-5 h-5 text-[#000C1C] flex-shrink-0 mt-0.5" />
                           <span>{benefit}</span>
                         </li>
                       ),
@@ -178,7 +147,7 @@ function LoanProgramsContent() {
                       <details className="group">
                         <summary className="flex justify-between items-center w-full p-4 bg-gray-50 hover:bg-gray-100 cursor-pointer font-medium text-gray-900">
                           <span>{faq.question}</span>
-                          <Icons.ChevronDown className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" />
+                          <ChevronDown className="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" />
                         </summary>
                         <div className="p-4 text-gray-700 border-t border-gray-200">
                           {faq.answer}
@@ -197,7 +166,7 @@ function LoanProgramsContent() {
                 className="inline-flex items-center px-6 py-3 bg-[#000C1C] hover:bg-[#00204b] text-white font-semibold rounded-lg transition"
               >
                 {selectedProgram.ctaText || "Get Started"}
-                <Icons.ArrowRight className="ml-2 w-4 h-4" />
+                <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -209,7 +178,7 @@ function LoanProgramsContent() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {loanPrograms.map((program) => {
-              const Icon = getIconComponent(program.icon);
+              const Icon = getLoanProgramIcon(program.icon);
               return (
                 <button
                   key={program.id}
@@ -229,7 +198,7 @@ function LoanProgramsContent() {
                     {program.description}
                   </span>
                   <span className="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#236193]">
-                    Learn More <Icons.ArrowRight className="w-4 h-4" />
+                    Learn More <ArrowRight className="w-4 h-4" />
                   </span>
                 </button>
               );

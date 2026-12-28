@@ -160,7 +160,7 @@ export default function KenSchmidt() {
             <div className="relative mt-8 lg:mt-0">
               <div className="relative w-full h-[350px] sm:h-[450px] lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
                 <Image
-                  src="/img/kens.png"
+                  src="/img/kens.webp"
                   alt="Ken Schmidt"
                   fill
                   className="object-cover object-top"

@@ -39,7 +39,7 @@ export default function Beverly() {
       {/* Mobile: static image */}
       <div className="md:hidden absolute inset-0 z-0">
         <Image
-          src="/img/wpr.png"
+          src="/img/wpr.webp"
           alt="Los Angeles skyline"
           fill
           className="object-cover object-center"
@@ -53,7 +53,7 @@ export default function Beverly() {
         {videoError ? (
           <div
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: 'url("/img/wpr.png")' }}
+            style={{ backgroundImage: 'url("/img/wpr.webp")' }}
           >
             <div className="absolute inset-0 bg-black/50" />
           </div>
@@ -68,14 +68,14 @@ export default function Beverly() {
               loop
               muted
               playsInline
-              poster="/img/wpr.png" // Fixed poster path (should be an image, not .mp4)
+              poster="/img/wpr.webp" // Fixed poster path (should be an image, not .mp4)
             >
               <source src="/img/sec.mp4" type="video/mp4" />
             </video>
             {!isVideoLoaded && (
               <div
                 className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: 'url("/img/wpr.png")' }}
+                style={{ backgroundImage: 'url("/img/wpr.webp")' }}
               />
             )}
           </>
@@ -88,7 +88,7 @@ export default function Beverly() {
         {/* Top: image fixed height */}
         <div className="relative w-full h-[220px]">
           <Image
-            src="/img/wpr.png"
+            src="/img/wpr.webp"
             alt="Los Angeles skyline"
             fill
             className="object-cover object-center"

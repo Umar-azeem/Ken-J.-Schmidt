@@ -12,7 +12,7 @@ export default function MeetMarkCohen() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/img/ken-j.png"
+          src="/img/ken-j.webp"
           alt="Banker Background"
           fill
           className="object-cover"
@@ -115,7 +115,7 @@ export default function HeroSection() {
         {/* Mobile-specific image positioning */}
         <div className="relative w-full h-full">
           <Image
-            src="/img/ken-j.png"
+            src="/img/ken-j.webp"
             alt="Banker Background"
             fill
             className="object-cover md:object-cover"
@@ -148,7 +148,7 @@ export default function HeroSection() {
           {/* Title - Responsive Font Sizes for Mobile */}
           <h1 className="w-full text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extralight text-white leading-tight mb-4 md:mb-6">
             MORTGAGE
-            <br className="hidden sm:block" /> BROKER
+            <br className="hidden sm:block" /> Banker
           </h1>
 
           {/* Description - Better readability on mobile */}

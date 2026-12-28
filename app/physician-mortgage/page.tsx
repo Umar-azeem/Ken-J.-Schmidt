@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -180,7 +178,7 @@ export default function PhysicianMortgagePage() {
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-[#236193]/30 to-transparent blur-lg" />
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border-4 border-white/10 shadow-2xl">
               <Image
-                src="/img/hrr.png"
+                src="/img/hrr.webp"
                 alt="Physician mortgage loans for medical professionals"
                 fill
                 className=""
@@ -239,7 +237,7 @@ export default function PhysicianMortgagePage() {
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-[#236193]/20 to-transparent blur-lg" />
             <div className="relative aspect-[4/2] w-full overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <Image
-                src="/img/ken-p.png"
+                src="/img/ken-p.webp"
                 alt="Medical professionals eligible for physician mortgage loans"
                 fill
                 className="object-cover"

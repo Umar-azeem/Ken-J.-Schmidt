@@ -10,26 +10,23 @@ export async function POST(req: Request) {
     if (!firstName || !lastName || !email || !phone || !state) {
       return NextResponse.json(
         { error: "Missing required fields" },
-        { status: 400 }
+        { status: 400 },
       );
     }
     if (!consent) {
       return NextResponse.json(
         { error: "Consent is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Invalid email" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
     }
     const digits = String(phone).replace(/\D/g, "");
     if (digits.length !== 10) {
       return NextResponse.json(
         { error: "Invalid phone number" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -63,7 +60,7 @@ export async function POST(req: Request) {
     //   body: JSON.stringify(leadRecord),
     // });
 
-    // Option C: Email notification to broker
+    // Option C: Email notification to Banker
     // await sendEmail({ to: "ken@example.com", subject: "New Lead", html: ... });
 
     // ── GENERATE PDF (using pdf-lib, puppeteer, or react-pdf) ──
@@ -83,7 +80,7 @@ export async function POST(req: Request) {
     console.error("❌ Lead submission error:", err);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

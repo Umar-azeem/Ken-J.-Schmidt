@@ -29,7 +29,7 @@ function Hero() {
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/img/ken-j.png"
+            src="/img/ken-j.webp"
             alt="Banker Background"
             fill
             className="object-cover"
@@ -99,7 +99,7 @@ function Hero() {
       <section className="w-full max-w-lg mx-auto md:max-w-none">
         <div className="relative w-full aspect-[3/2.8] overflow-hidden bg-[#1a2535] sm:hidden">
           <Image
-            src="/img/ken-j.png"
+            src="/img/ken-j.webp"
             alt="Ken J. Schmidt"
             fill
             className="object-cover object-top"
@@ -112,7 +112,7 @@ function Hero() {
           <h1 className="text-[2rem] font-bold text-[#1a3a5c] leading-tight tracking-wider uppercase mb-4">
             MORTGAGE
             <br />
-            BROKER
+            Banker
           </h1>
           <p className="text-sm text-gray-600 leading-relaxed mb-7">
             Ken J. Schmidt is a leading mortgage lending expert with over 20

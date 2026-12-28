@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -29,7 +27,7 @@ export default function PhysicianGuidanceSection() {
 
             <div className="relative aspect-[4/2] w-full overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <Image
-                src="/img/ken-p.png" /* <-- swap in your image path */
+                src="/img/ken-p.webp" /* <-- swap in your image path */
                 alt="Ken Schmidt, Mortgage Banker — Physician Mortgage Guidance"
                 fill
                 className="object-cover"

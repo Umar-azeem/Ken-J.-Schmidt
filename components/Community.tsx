@@ -1,5 +1,3 @@
-"use client";
-
 import { Handshake } from "lucide-react";
 import Link from "next/link";
 
@@ -31,7 +29,7 @@ export default function Community() {
         <>
           <div className="relative flex justify-center mt-4 lg:mt-0">
             <img
-              src="/img/cm.png"
+              src="/img/cm.webp"
               alt="Community"
               className="w-full max-w-[500px] h-[250px] sm:h-[280px] lg:h-[300px] object-cover rounded-xl lg:rounded-none"
             />

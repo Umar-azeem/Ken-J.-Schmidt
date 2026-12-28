@@ -253,7 +253,7 @@ export default function NavigationMenuDemo() {
             <div className="flex h-28 items-center border-b px-1">
               <Link href="/" onClick={() => setIsOpen(false)}>
                 <Image
-                  src="/img/logo.png"
+                  src="/img/logo.webp"
                   alt="logo"
                   width={192}
                   height={128}
@@ -335,7 +335,7 @@ export default function NavigationMenuDemo() {
           <div className="flex h-24 items-center mr-2">
             <Link href="/">
               <Image
-                src="/img/logo.png"
+                src="/img/logo.webp"
                 alt="logo"
                 width={192}
                 height={128}

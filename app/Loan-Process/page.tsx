@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Handshake,
   FileCheck,
@@ -751,7 +749,7 @@ const sections = [
         <p>
           If you wish to speed up the approval process, you should also provide
           the past three months' bank, stock and mutual fund account statements.
-          Provide the most recent copies of any stock brokerage or IRA/401k
+          Provide the most recent copies of any stock Banker age or IRA/401k
           accounts that you might have.
         </p>
         <p>
@@ -913,8 +911,8 @@ const sections = [
       <>
         <p>
           Once the loan is approved, the file is transferred to the closing and
-          funding department. The funding department notifies the broker and
-          closing attorney of the approval and verifies broker and closing fees.
+          funding department. The funding department notifies the Banker and
+          closing attorney of the approval and verifies Banker and closing fees.
           The closing attorney then schedules a time for the borrower to sign
           the loan documentation.
         </p>

@@ -11,7 +11,7 @@ export function Footer() {
           <div>
             <Link href="/" className="flex items-center gap-2">
               <Image
-                src="/img/logo.png"
+                src="/img/logo.webp"
                 alt="Shopique"
                 width={100}
                 height={100}
@@ -88,7 +88,7 @@ export function Footer() {
                 className="flex items-center gap-2"
               >
                 <Image
-                  src="zil.png"
+                  src="/zil.webp"
                   alt="Ken J. Schmidt"
                   width={30}
                   height={30}
