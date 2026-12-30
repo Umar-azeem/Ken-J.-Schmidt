@@ -47,6 +47,13 @@ import { Button } from "@/components/ui/button";
 
 const loanPrograms = [
   {
+    title: "Conventional Financing",
+    href: "/loan-programs?program=conventional",
+    description:
+      "Buy or refinance a home with a loan that is not government-insured.",
+    icon: Landmark,
+  },
+  {
     title: "FHA Loans",
     href: "/loan-programs?program=fha",
     description:

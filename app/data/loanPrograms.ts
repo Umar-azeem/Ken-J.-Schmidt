@@ -29,6 +29,146 @@ export interface LoanProgram {
 
 export const loanPrograms: LoanProgram[] = [
   {
+    id: "conventional",
+    title: "Conventional Financing",
+    subtitle: "Conventional home financing made simple, for buying or refinancing.",
+    description:
+      "A conventional loan is a mortgage that is not insured or guaranteed by the federal government. It can be used to buy or refinance eligible primary residences, second homes, and investment properties.",
+    longDescription:
+      "A conventional mortgage is a home loan that is not insured or guaranteed by the federal government. A bank or other private lender provides the money, you repay it with interest over an agreed term, and the home secures the loan. Many conventional loans follow standards set by Fannie Mae and Freddie Mac. Ken J. Schmidt, Mortgage Banker, helps borrowers understand their options and find their way through the lending process. Eligibility and terms depend on lender guidelines and individual circumstances, and all loans are subject to approval.",
+    icon: "Landmark",
+    benefits: [
+      "Flexible loan terms and structures for a purchase or a refinance",
+      "Different down payment possibilities, with 20% down not always required",
+      "Competitive rates for qualified borrowers",
+      "Fixed-rate and adjustable-rate options",
+      "Available for eligible primary residences, second homes, and investment properties",
+      "Private mortgage insurance (PMI) may be removable once requirements are met",
+    ],
+    features: [
+      "Conventional Home Purchase: finance a home you plan to live in",
+      "Rate and Term Refinance: change your interest rate, loan length, or both",
+      "Cash-Out Refinance: replace your mortgage with a larger one and receive the difference in cash",
+      "Second Home Financing: finance a home you will use for part of the year",
+      "Investment Property Financing: finance an eligible residential property to rent or hold",
+    ],
+    idealFor: [
+      "First-time homebuyers",
+      "Existing homeowners",
+      "Homeowners upgrading to another home",
+      "Eligible second-home buyers",
+      "Eligible investment property buyers",
+    ],
+    steps: [
+      {
+        step: 1,
+        title: "Initial Consultation",
+        description:
+          "Talk through your goals, timeline, and price range, and get your first questions answered.",
+      },
+      {
+        step: 2,
+        title: "Financial Review",
+        description:
+          "Look at income, assets, debts, and credit to understand what may be realistic.",
+      },
+      {
+        step: 3,
+        title: "Loan Options",
+        description:
+          "Compare terms, rate types, down payments, and estimated costs side by side.",
+      },
+      {
+        step: 4,
+        title: "Application and Documentation",
+        description:
+          "Complete the application and provide items such as pay stubs, tax forms, and bank statements.",
+      },
+      {
+        step: 5,
+        title: "Underwriting and Appraisal",
+        description:
+          "The lender verifies your information, and the property's value is typically confirmed by an appraisal.",
+      },
+      {
+        step: 6,
+        title: "Closing",
+        description:
+          "Review and sign the final documents, pay closing costs, and complete your loan.",
+      },
+    ],
+    testimonials: [],
+    faqs: [
+      {
+        question: "What is a conventional mortgage?",
+        answer:
+          "A conventional mortgage is a home loan that is not insured or guaranteed by a federal agency. Many conventional loans are \"conforming,\" which means they follow the guidelines set by Fannie Mae and Freddie Mac. Others are held by the lender or sold to private investors and follow different rules.",
+      },
+      {
+        question: "How is it different from FHA, VA, and USDA loans?",
+        answer:
+          "FHA loans are insured by the Federal Housing Administration, VA loans are partly guaranteed by the Department of Veterans Affairs for eligible veterans, service members, and certain surviving spouses, and USDA loans support income-eligible buyers in qualifying rural areas. Conventional loans have no government backing, can be used for more property types, and rely on lender guidelines.",
+      },
+      {
+        question: "How is a conventional loan different from an FHA loan?",
+        answer:
+          "FHA loans are intended for primary residences and can be more flexible on credit, but they carry an upfront and an annual mortgage insurance premium. Conventional loans have no upfront FHA premium and use private mortgage insurance that can often be removed. The better choice depends on your credit, down payment, and plans.",
+      },
+      {
+        question: "What conventional financing options are available?",
+        answer:
+          "The main options are a home purchase, a rate and term refinance, a cash-out refinance, second home financing, and investment property financing. A rate and term refinance changes your rate, loan length, or both. A cash-out refinance gives you cash from your equity, but your loan balance increases and your home secures the full amount.",
+      },
+      {
+        question: "Who can benefit from conventional financing?",
+        answer:
+          "It can suit first-time homebuyers, existing homeowners who want to refinance, homeowners moving up to another home, and eligible buyers of second homes or investment properties. Whether it fits you depends on your finances and the property.",
+      },
+      {
+        question: "What down payment is required?",
+        answer:
+          "There is no single amount for every borrower. Some conventional programs allow eligible buyers of a primary residence to put down as little as 3%, while second homes and investment properties generally require more. Putting down 20% typically avoids private mortgage insurance.",
+      },
+      {
+        question: "What credit score is needed?",
+        answer:
+          "No one score guarantees approval or applies to everyone. Lenders and mortgage insurers can set their own standards, and your credit history can affect your rate and mortgage insurance cost. Lenders also weigh income, debts, assets, and the property itself.",
+      },
+      {
+        question: "What is PMI?",
+        answer:
+          "PMI stands for private mortgage insurance. It protects the lender, not the borrower, if the loan is not repaid. It is generally required on a conventional loan when the down payment is less than 20%, and it is often paid monthly.",
+      },
+      {
+        question: "Can PMI be removed?",
+        answer:
+          "Often, yes. For many loans on a single-family primary residence, you can ask your servicer in writing to cancel borrower-paid PMI once the balance reaches 80% of the home's original value, if you are current, have a good payment history, and meet the other requirements. PMI must generally end automatically when the balance is scheduled to reach 78% of the original value, provided you are current. Different rules apply to lender-paid insurance and to other property types.",
+      },
+      {
+        question: "What is the difference between fixed and adjustable rates?",
+        answer:
+          "With a fixed-rate mortgage, the interest rate and the principal and interest payment stay the same for the whole term. With an adjustable-rate mortgage, the rate is fixed for an initial period and then changes on a schedule, based on a market index plus a margin and limited by caps. A fixed rate suits people who want predictable payments. An adjustable rate may suit people who expect to move or refinance and can accept that payments may rise.",
+      },
+      {
+        question: "Can conventional loans be used for investment properties?",
+        answer:
+          "Yes, for eligible borrowers and properties. Investment property loans usually require a larger down payment and may require cash reserves, and rates are typically higher than for a primary residence.",
+      },
+      {
+        question: "Can I refinance with a conventional loan?",
+        answer:
+          "Yes. You can refinance to change your rate or loan length, or to access equity. Some homeowners with an FHA loan refinance into a conventional loan to end FHA mortgage insurance. Refinancing has closing costs and can extend your repayment period, so compare the total cost as well as the monthly payment.",
+      },
+      {
+        question: "How long does the mortgage process take?",
+        answer:
+          "It often takes several weeks from a complete application to closing. Timing depends on how quickly documents are provided, the appraisal, the title work, underwriting conditions, and the closing date in your purchase contract.",
+      },
+    ],
+    ctaText: "Schedule a Consultation",
+    ctaLink: "/contact",
+  },
+  {
     id: "traditional",
     title: "Traditional Financing",
     subtitle:
